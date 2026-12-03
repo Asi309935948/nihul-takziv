@@ -174,18 +174,22 @@ const shiftM=(m,k)=>{let y=+m.slice(0,4),mo=+m.slice(5)-1+k;y+=Math.floor(mo/12)
 /* קטגוריות: out=הוצאה, in=הכנסה, skip=לא נספר (מעבר פנימי), save=חיסכון */
 const CATS=[
  ['שכר דירה','out','שכר דירה|שכירות'],
+ ['הוצאות העסק','out','רו"ח|רו\'\'ח|רואה חשבון|ביטוח לאומי|מקדמות'],
+ ['תרומות וצדקה','out','הידברות|כף החסד|חב"ד|חב\'\'ד|להושיט יד|\(ע"ר\)|עמותת|תרומ|צדקה'],
+ ['חופשות ונסיעות','out','מלון|hotel|booking|טיסה|אל על|elal|ryanair|wizz|esim'],
+ ['טיפוח','out','עיצוב שיער|מספרה|ספא|ציפורנ|קוסמטיק|לי לך|טאצ\''],
  ['סופר ומזון','out','שופרסל|רמי לוי|ויקטורי|יוחננוף|אושר עד|מגה |טיב טעם|יינות ביתן|חצי חינם|קרפור|carrefour|am:pm|סופר|מכולת|מחסני השוק|פרש מרקט|מעדני|ירקות|פירות|מאפ|קצב|יש חסד|שוק'],
- ['מסעדות ומשלוחים','out','מסעד|קפה|ארומה|גרג|מקדונלד|בורגר|פיצ|wolt|וולט|תן ביס|10bis|סושי|שווארמ|פלאפל|קופיקס|cofix|לנדוור|רולדין|גלידה|בר |פאב'],
+ ['מסעדות ומשלוחים','out','מסעד|קפה|ארומה|גרג|מקדונלד|בורגר|פיצ|wolt|וולט|תן ביס|10bis|סושי|שווארמ|פלאפל|קופיקס|cofix|לנדוור|רולדין|גליד|בר |פאב'],
  ['דלק ותחבורה','out','פז |סונול|דור אלון|דלק|ten |yellow|ילו|חני|פנגו|pango|סלופארק|cellopark|רב קו|רב-קו|רכבת|אגד|מונית|gett|yango|כביש 6|כביש חוצה|נתיבי'],
  ['רכב וקטנוע','out','מוסך|צמיג|טסט|רישוי|שטיפ|חלפים|ליסינג'],
  ['ביטוחים','out','ביטוח|הראל|מגדל|הפניקס|כלל |מנורה|איילון|הכשרה|ליברה|wesure|ווישור|שירביט|aig'],
  ['הלוואות ומשכנתא','out','הלווא|משכנת|פרעון|פירעון|החזר אשראי'],
- ['חשבונות הבית','out','חשמל|תאגיד|מי |מים|עירי|ארנונה|סופרגז|אמישראגז|פזגז|גז |ועד בית'],
+ ['חשבונות הבית','out','חברת החשמל|תאגיד| מי |מים|עירי|ארנונה|סופרגז|אמישראגז|פזגז|גז |ועד בית'],
  ['סטרימינג ומנויים','out','netflix|נטפליקס|spotify|ספוטיפיי|apple|google|youtube|disney|icloud|chatgpt|openai|anthropic|claude|amazon prime|prime video'],
  ['תקשורת','out','סלקום|פרטנר|פלאפון|הוט|hot |בזק|yes|גולן טלקום|012|019'],
  ['בריאות ופארם','out','פארם|pharm|מכבי|כללית|מאוחדת|מרקחת|רופא|שיניים|אופטיק'],
- ['תרבות ופנאי','out','סינמה|קולנוע|yes planet|רב חן|תיאטרון|הבימה|קאמרי|הצגה|הופעה|eventim|לאן |זאפה|סטימצקי|צומת ספרים|ספרים|מוזיאון|קורס|סדנ'],
- ['ילדים וחינוך','out','גן |צהרון|בית ספר|חוג|מתנ"ס|טויס|toys'],
+ ['תרבות ופנאי','out','משרד כרטיסים|סינמה|קולנוע|yes planet|רב חן|תיאטרון|הבימה|קאמרי|הצגה|הופעה|eventim|לאן |זאפה|סטימצקי|צומת ספרים|ספרים|מוזיאון|קורס|סדנ'],
+ ['ילדים וחינוך','out','גן ילדים|גננת|צהרון|בית ספר|בית הספר|ביה"ס|שבט |צופים|בני עקיבא|חוג|מתנ"ס|טויס|toys|צעצוע'],
  ['ביגוד והנעלה','out','קסטרו|פוקס|fox|h&m|זארה|zara|טרמינל|נייקי|nike|אדידס|adidas|shein|שיין|גולף|רנואר|המשביר|נעל'],
  ['בית ותחזוקה','out','איקאה|ikea|ace|הום סנטר|טמבור|מחסני חשמל|ksp|באג|bug|אלקטרה|ביתילי|כלי בית'],
  ['קניות אונליין','out','aliexpress|עלי אקספרס|amazon|אמזון|ebay|paypal|temu|טמו'],
@@ -197,27 +201,33 @@ const CATS=[
  ['שונות','out',''],
  ['משכורת','in','משכורת|שכר|משטרת ישראל'],
  ['קצבאות','in','ביטוח לאומי|קצבת'],
- ['הכנסה מהעסק','in','העברה מ|ביט |bit|פייבוקס|paybox'],
+ ['הכנסה מהעסק','in','העברה מ|ביט|bit|פייבוקס|paybox|מטווח|הדרכ'],
  ['הכנסה אחרת','in',''],
  ['חיוב כרטיס אשראי','skip','ישראכרט|isracard|מקס איט|max it|מקס |לאומי קארד|כאל|cal |אמריקן|amex|דיינרס|ויזה'],
  ['העברה פנימית','skip','העברה לחשבון|העברה בין חשבונות'],
- ['חיסכון והשקעות','save','פיקדון|פקדון|חיסכון|חסכון|קופת גמל|השקעה|ני"ע|ניירות ערך']
+ ['חיסכון והשקעות','save','פיקדון|פקדון|חיסכון|חסכון|גמל|השקעה|ני"ע|ניירות ערך'],
+ ['Airbnb (לא נספר)','skip','airbnb']
 ];
 const CT=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
 /* ארבעת עמודי הקקיבו */
 const PIL=[['s','הישרדות','צרכים: אוכל, חשבונות, תחבורה, ביטוחים'],['o','רשות','רצונות: מסעדות, קניות, מנויים'],['c','תרבות','ספרים, הופעות, קורסים, חוויות'],['u','בלתי צפוי','תיקונים, מתנות, הוצאות חריגות']];
 const PN=Object.fromEntries(PIL.map(p=>[p[0],p[1]]));
 const PCOL={s:'var(--co2)',o:'#e0571a',c:'#0b8a6a',u:'#8a5cd6'};
-const DEFP={'שכר דירה':'s','סופר ומזון':'s','דלק ותחבורה':'s','רכב וקטנוע':'s','ביטוחים':'s','הלוואות ומשכנתא':'s','חשבונות הבית':'s','תקשורת':'s','בריאות ופארם':'s','ילדים וחינוך':'s','עמלות בנק':'s','בעלי חיים':'s','מסעדות ומשלוחים':'o','סטרימינג ומנויים':'o','ביגוד והנעלה':'o','קניות אונליין':'o','בית ותחזוקה':'o','מזומן כללי':'o','משיכת מזומן':'o','תרבות ופנאי':'c','בלתי צפוי וחריגים':'u','שונות':'u'};
+const DEFP={'הוצאות העסק':'s','תרומות וצדקה':'c','חופשות ונסיעות':'c','טיפוח':'o','שכר דירה':'s','סופר ומזון':'s','דלק ותחבורה':'s','רכב וקטנוע':'s','ביטוחים':'s','הלוואות ומשכנתא':'s','חשבונות הבית':'s','תקשורת':'s','בריאות ופארם':'s','ילדים וחינוך':'s','עמלות בנק':'s','בעלי חיים':'s','מסעדות ומשלוחים':'o','סטרימינג ומנויים':'o','ביגוד והנעלה':'o','קניות אונליין':'o','בית ותחזוקה':'o','מזומן כללי':'o','משיכת מזומן':'o','תרבות ופנאי':'c','בלתי צפוי וחריגים':'u','שונות':'u'};
 const DEFF=['שכר דירה','הלוואות ומשכנתא','ביטוחים','הלוואות ומשכנתא','חשבונות הבית','תקשורת','סטרימינג ומנויים'];
 const RX=CATS.filter(c=>c[2]).map(c=>[c[0],c[1],new RegExp(c[2],'i')]);
 const norm=t=>String(t||'').toLowerCase().replace(/[0-9\-\/\\.,*#()"'_]+/g,' ').replace(/\s+/g,' ').trim();
 const hkey=t=>{let h=5381;for(const ch of norm(t))h=((h<<5)+h+ch.charCodeAt(0))>>>0;return 'k'+h.toString(36)};
 const BANKS=['בנק יהב','בנק אחר'];const CARDS=['ישראכרט','מקס','כרטיס אחר'];
-function autoCat(t,a,src){
+/* קטגוריות של מקס, למקרה שאין מילת מפתח מדויקת */
+const MAXC={'מזון וצריכה':'סופר ומזון','מסעדות, קפה וברים':'מסעדות ומשלוחים','פנאי, בידור וספורט':'תרבות ופנאי','שירותי תקשורת':'תקשורת','רפואה ובתי מרקחת':'בריאות ופארם','ביטוח':'ביטוחים','תחבורה ורכבים':'דלק ותחבורה','דלק, חשמל וגז':'דלק ותחבורה','אופנה':'ביגוד והנעלה','קוסמטיקה וטיפוח':'טיפוח','חשמל ומחשבים':'בית ותחזוקה','חיות מחמד':'בעלי חיים','משיכת מזומן':'משיכת מזומן','טיסות ותיירות':'חופשות ונסיעות','עירייה וממשלה':'חשבונות הבית','עיצוב הבית':'בית ותחזוקה','ריהוט ובית':'בית ותחזוקה','ספרים ודפוס':'תרבות ופנאי','חינוך':'ילדים וחינוך','צעצועים':'ילדים וחינוך'};
+const SURE=['Airbnb (לא נספר)','תרבות ופנאי','סטרימינג ומנויים','ילדים וחינוך','תרומות וצדקה','הוצאות העסק','חשבונות הבית','רכב וקטנוע','טיפוח','ביטוחים','משיכת מזומן'];
+function autoCat(t,a,src,mc){
   const s=' '+String(t||'').toLowerCase()+' ';const bank=BANKS.includes(src);
   const hit=types=>{for(const [n,ty,r] of RX)if(types.includes(ty)&&r.test(s))return n};
+  if(/airbnb/i.test(s))return 'Airbnb (לא נספר)';
   if(bank){const k=hit(['skip','save','cash']);if(k)return k}
+  if(mc&&!(a>0&&!CARDS.includes(src))){const k=hit(['out','cash']);if(k&&SURE.includes(k))return k;if(MAXC[mc])return MAXC[mc];if(k)return k;return 'שונות'}
   if(a>0&&!CARDS.includes(src))return hit(['in'])||'הכנסה אחרת';
   return hit(['out'])||'שונות';
 }
@@ -229,9 +239,9 @@ const isFix=c=>S.settings.fix&&c in S.settings.fix?!!S.settings.fix[c]:DEFF.incl
 function typeOf(cat){const t=CT[cat]||'out';return t==='cash'?(S.settings.atm==='skip'?'skip':'out'):t}
 function allTx(){
   const o=[];
-  for(const im of S.imports)(im.rows||[]).forEach((r,i)=>o.push({id:im.id+':'+i,d:r.d,a:r.a,t:r.t,src:im.src,man:false,by:im.by}));
+  for(const im of S.imports)(im.rows||[]).forEach((r,i)=>o.push({id:im.id+':'+i,d:r.d,a:r.a,t:r.t,mc:r.c,src:im.src,man:false,by:im.by}));
   for(const c of S.cash)o.push({id:c.id,d:c.d,a:c.a,t:c.t,src:c.src||'מזומן',man:true,by:c.by,cat0:c.c});
-  for(const x of o){const r=S.rules[hkey(x.t)];x.cat=(r&&r.c)||x.cat0||autoCat(x.t,x.a,x.src);x.ty=typeOf(x.cat)}
+  for(const x of o){const r=S.rules[hkey(x.t)];x.cat=(r&&r.c)||x.cat0||autoCat(x.t,x.a,x.src,x.mc);x.ty=typeOf(x.cat)}
   return o.sort((a,b)=>b.d.localeCompare(a.d));
 }
 function stats(rows,m){
@@ -452,7 +462,7 @@ function detect(grid,src){
   let tc=fi(/שם ?בית|בית ?ה?עסק|שם העסק|מקום/);if(tc<0)tc=fi(/תיאור|תאור|פרטים|הפעולה|פעולה/);
   if(tc<0){let best=-1,bs=0;H.forEach((_,j)=>{const n=grid.slice(hr+1,hr+60).filter(r=>/[א-תa-z]{2}/i.test(String(r[j]??''))&&!/^\d/.test(String(r[j]))).length;if(n>bs){bs=n;best=j}});tc=best}
   let ac=fi(/סכום חיוב/);if(ac<0)ac=fi(/סכום/);
-  return{grid,hr,H,dc,tc,ac,dbt:fi(/חובה/),cdt:fi(/זכות/)};
+  return{grid,hr,H,dc,tc,ac,dbt:fi(/חובה/),cdt:fi(/זכות/),mc:H.indexOf('קטגוריה')};
 }
 async function onFile(f){
   const src=$('#iSrc').value;const sh=[];
@@ -465,11 +475,11 @@ async function onFile(f){
 }
 function pvRows(){
   const o=[];const pick=(s,k)=>{if(s===PV.sheets[0])return PV[k];const n=PV.H[PV[k]];const j=n?s.H.indexOf(n):-1;return j>=0?j:s[k]};
-  for(const s of PV.sheets){const dc=pick(s,'dc'),tc=pick(s,'tc'),ac=pick(s,'ac'),dbt=pick(s,'dbt'),cdt=pick(s,'cdt');
+  for(const s of PV.sheets){const dc=pick(s,'dc'),tc=pick(s,'tc'),ac=pick(s,'ac'),dbt=pick(s,'dbt'),cdt=pick(s,'cdt'),mc=s.mc;
    for(const r of s.grid.slice(s.hr+1)){const d=pDate(r[dc]);if(!d)continue;let a;
     if(PV.mode==='dc'){const x=pAmt(r[dbt]),y=pAmt(r[cdt]);a=(isNaN(y)?0:Math.abs(y))-(isNaN(x)?0:Math.abs(x));if(!a)continue}
     else{const v=pAmt(r[ac]);if(isNaN(v)||!v)continue;a=PV.mode==='pos'?-v:v}
-    const t=String(r[tc]??'').trim().slice(0,90);o.push({d,a:Math.round(a*100)/100,t})}}
+    const t=String(r[tc]??'').trim().slice(0,90);const row={d,a:Math.round(a*100)/100,t};if(mc>=0&&r[mc])row.c=String(r[mc]).trim().slice(0,30);o.push(row)}}
   return o;
 }
 function showPV(){
