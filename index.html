@@ -66,6 +66,8 @@ td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
 td select{min-height:36px;padding:4px 6px;font-size:14px}
 .tip{border-inline-start:4px solid var(--co2);padding:10px 14px;margin:10px 0;background:var(--pale);border-radius:0 10px 10px 0}
 .tip b{display:block}
+.tip.no{border-inline-start-color:var(--red)}
+.fab[hidden]{display:none}
 .big{font-size:clamp(30px,7vw,52px);font-weight:800;line-height:1.05}
 .fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .note{font-size:13px;color:var(--mut)}
@@ -107,7 +109,7 @@ body.touring main{padding-bottom:300px}body.touring .fab{display:none}body.touri
 .tCard h2{font-size:30px}.tCard p{margin:0}
 #demoTag{position:fixed;top:8px;inset-inline-start:8px;z-index:20;background:#ffd84a;color:#111;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
 @media(prefers-reduced-motion:reduce){#spot,.tTr i{transition:none}}
-@media(max-width:600px){.tabs{gap:0}.tabs button{padding:12px 6px;font-size:14.5px}.hero{grid-template-columns:1fr 1fr}.hero div:first-child{grid-column:1/-1}.bar{grid-template-columns:6.5em minmax(0,1fr) auto}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:600px){.tabs{gap:0;flex-wrap:wrap}.tabs button{flex:1 0 22%;padding:10px 4px;font-size:14.5px;border-radius:10px 10px 0 0}.hero{grid-template-columns:1fr 1fr}.hero div:first-child{grid-column:1/-1}.bar{grid-template-columns:6.5em minmax(0,1fr) auto}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -124,7 +126,8 @@ body.touring main{padding-bottom:300px}body.touring .fab{display:none}body.touri
     <div><small>הוצאות החודש</small><b id="h3">0 ₪</b></div>
   </div>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-t="kak" aria-selected="true">קקיבו</button>
+    <button role="tab" data-t="today" aria-selected="true">היום</button>
+    <button role="tab" data-t="kak" aria-selected="false">קקיבו</button>
     <button role="tab" data-t="home" aria-selected="false">סקירה</button>
     <button role="tab" data-t="tx" aria-selected="false">תנועות</button>
     <button role="tab" data-t="tips" aria-selected="false">לחסוך</button>
@@ -134,7 +137,8 @@ body.touring main{padding-bottom:300px}body.touring .fab{display:none}body.touri
 </header>
 <main>
   <div id="status" class="banner">טוען נתונים...</div>
-  <section id="v-kak"></section>
+  <section id="v-today"></section>
+  <section id="v-kak" hidden></section>
   <section id="v-home" hidden></section>
   <section id="v-tx" hidden></section>
   <section id="v-tips" hidden></section>
@@ -232,7 +236,7 @@ function autoCat(t,a,src,mc){
   return hit(['out'])||'שונות';
 }
 
-const S={imports:[],cash:[],rules:{},plans:{},journal:{},settings:{atm:'skip',pil:{},fix:{}},month:today().slice(0,7),tab:'kak',names:{},me:null,ro:false,ready:false};
+const S={imports:[],cash:[],rules:{},plans:{},journal:{},settings:{atm:'skip',pil:{},fix:{}},month:today().slice(0,7),tab:'today',names:{},me:null,ro:false,ready:false};
 let db=null,user=null,sample=null;
 const pilOf=c=>(S.settings.pil&&S.settings.pil[c])||DEFP[c]||'o';
 const isFix=c=>S.settings.fix&&c in S.settings.fix?!!S.settings.fix[c]:DEFF.includes(c);
@@ -284,11 +288,109 @@ function render(){
   if(K.now){$('#h1L').textContent='נשאר להוציא השבוע';$('#h1').textContent=fmt(K.now.bud-K.now.spent)}else{$('#h1L').textContent='נשאר בסוף החודש';$('#h1').textContent=fmt(st.left)}
   $('#h2L').textContent=K.p.ok?'יעד חיסכון':'יעד חיסכון (הצעה)';$('#h2').textContent=fmt(K.p.save);$('#h3').textContent=fmt(st.out);
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
-  for(const t of ['kak','home','tx','tips','save','imp'])$('#v-'+t).hidden=t!==S.tab;
-  ({kak:rKak,home:rHome,tx:rTx,tips:rTips,save:rSave,imp:rImp})[S.tab](rows,st,K);
+  for(const t of ['today','kak','home','tx','tips','save','imp'])$('#v-'+t).hidden=t!==S.tab;
+  $('#addBtn').hidden=S.tab==='imp';
+  ({today:rToday,kak:rKak,home:rHome,tx:rTx,tips:rTips,save:rSave,imp:rImp})[S.tab](rows,st,K);
   if(S.tab==='save')drawProj();
   if(aid){const n=document.getElementById(aid);if(n&&n!==ae){n.focus();try{if(sel&&sel[0]!=null)n.setSelectionRange(sel[0],sel[1])}catch(e){}}}
 }
+/* ---------- מסך היום: טיפים וסיכום שבועי ---------- */
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const pd=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const wkStart=s=>addD(s,-pd(s).getDay());
+const POOL=[
+ 'לפני כל קנייה לא מתוכננת מעל 200 ₪, חכו יום. אם מחר זה עדיין נראה חשוב, קונים.',
+ 'הולכים לסופר עם רשימה, ועדיף אחרי ארוחה. ככה פחות דברים נכנסים לעגלה על הדרך.',
+ 'לפני שמזמינים משלוח, פותחים את המקרר והמזווה. לרוב יש ממה לבשל.',
+ 'במוצרי יסוד כמו אורז, פסטה, שימורים וניקיון, המותג הפרטי של הרשת בדרך כלל זול יותר. שווה לנסות.',
+ 'תדלוק בשירות עצמי ודרך האפליקציה של חברת הדלק נותן הנחה קטנה בכל מילוי.',
+ 'ערב בלי הוצאות: מבשלים בבית ועושים ערב סרט עם הילדים.',
+ 'עברו על המנויים בטלפון ובכרטיס. מה לא פתחתם בחודש האחרון?',
+ 'מזומן שיצא מהארנק רושמים מיד באפליקציה. ככה המד השבועי נשאר אמיתי.',
+ 'לפני חידוש של ביטוח או חבילת סלולר, מבקשים הצעה מחברה נוספת וחוזרים עם המספר לחברה הנוכחית.',
+ 'קונים מתנות לאירועים ולימי הולדת מראש, לא ברגע האחרון כשאין זמן להשוות.',
+ 'חטיף וקפה בדרך נשמעים קטן, אבל הם מצטברים. היום לוקחים מהבית.',
+ 'כשמשהו נגמר, לא קונים מיד. בודקים קודם אם באמת צריך אותו.'];
+function recurring(rows,td){
+  const from=addD(td,-100),g={};
+  for(const x of rows){if(x.d<from||x.d>td||x.a>=0||!(x.ty==='out'||x.cat==='חיוב כרטיס אשראי'))continue;if(-x.a<30)continue;
+    const k=norm(x.t);(g[k]=g[k]||{t:x.t,cat:x.cat,list:[]}).list.push(x)}
+  const out=[];
+  for(const v of Object.values(g)){const ms=new Set(v.list.map(x=>x.d.slice(0,7)));if(ms.size<3)continue;
+    const ds=v.list.map(x=>+x.d.slice(8)).sort((a,b)=>a-b);if(ds[ds.length-1]-ds[0]>5)continue;
+    const day=ds[Math.floor(ds.length/2)];const last=v.list.sort((a,b)=>b.d.localeCompare(a.d))[0];
+    const amt=v.list.filter(x=>Math.abs(pd(x.d)-pd(last.d))<=864e5).reduce((s,x)=>s-x.a,0);
+    for(const k of [0,1]){const d=pd(td);d.setDate(1);d.setMonth(d.getMonth()+k);const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,dim));const s=ymd(d);
+      if(s>td&&s<=addD(td,7)&&!v.list.some(x=>x.d.slice(0,7)===s.slice(0,7))){out.push({d:s,t:String(v.t).replace(/[\u200e\u200f\u202a-\u202e]/g,'').replace(/\s{2,}/g,' ').trim(),cat:v.cat,a:amt,card:v.cat==='חיוב כרטיס אשראי'});break}}}
+  return out.sort((a,b)=>a.d.localeCompare(b.d));
+}
+function weekSum(rows,s,e){let inc=0,out=0,vout=0;const by={};const big=[];
+  for(const x of rows){if(x.d<s||x.d>e)continue;if(x.ty==='in'&&x.a>0)inc+=x.a;else if(x.ty==='out'){out-=x.a;if(!isFix(x.cat)){vout-=x.a;by[x.cat]=(by[x.cat]||0)-x.a}if(x.a<0)big.push(x)}}
+  return{inc,out,vout,by,big:big.sort((a,b)=>a.a-b.a).slice(0,5)};}
+let speaking=false;
+function rToday(rows){
+  const td=today(),m=td.slice(0,7),st=stats(rows,m),K=kak(rows,st),dow=pd(td).getDay();
+  const tips=[],dont=[];
+  /* כמה אפשר להוציא היום */
+  let daily=null;
+  if(K.now){const rest=K.now.bud-K.now.spent,left=Math.max(1,(+K.now.e.slice(8))-(+td.slice(8))+1);daily=rest/left;
+    if(rest<0){tips.push('השבוע כבר חרגתם ב-'+fmt(-rest)+'. היום כדאי יום בלי הוצאות שלא חייבים.');dont.push('לא לקנות היום שום דבר שאפשר לדחות לשבוע הבא.')}
+    else tips.push('נשארו לכם '+fmt(rest)+' עד סוף השבוע. זה בערך '+fmt(daily)+' ליום, כולל היום.');
+    if(rest>100&&dow>=5)tips.push('השבוע נגמר בעוד '+(dow===5?'יום':'כמה שעות')+'. אם יישאר כסף, תעבירו אותו לחיסכון במוצאי שבת ותסמנו בלשונית קקיבו.');}
+  /* קטגוריות שרצות מהר מהרגיל */
+  const prev=avgPrev(rows,m),dom=+td.slice(8),dim=new Date(+m.slice(0,4),+m.slice(5),0).getDate();
+  if(prev.length&&dom>=7){const fast=[];for(const [c,v] of Object.entries(st.by)){if(isFix(c)||v<150)continue;const a=prev.reduce((s,p)=>s+(p.by[c]||0),0)/prev.length;const pace=a*dom/dim;if(a>0&&v>pace*1.25&&v-pace>150)fast.push([c,v,a,pace])}
+    fast.sort((x,y)=>(y[1]-y[3])-(x[1]-x[3]));
+    for(const [c,v,a] of fast.slice(0,2)){tips.push(c+': מתחילת החודש יצאו '+fmt(v)+'. בקצב הרגיל שלכם, עד היום יוצאים בערך '+fmt(a*dom/dim)+'. שווה להאט.');
+      if(c==='מסעדות ומשלוחים')dont.push('לוותר היום על משלוח, ולבשל בבית.');else if(c==='קניות אונליין'||c==='ביגוד והנעלה')dont.push('לא לפתוח היום אפליקציות קניות.');else dont.push('להוריד הילוך היום ב'+c+'.')}}
+  /* יום בשבוע יקר */
+  const wd=Array(7).fill(0),wn=Array(7).fill(0);const from=addD(td,-84);
+  for(const x of rows)if(x.d>=from&&x.d<td&&x.ty==='out'&&!isFix(x.cat)&&x.a<0){wd[pd(x.d).getDay()]-=x.a}
+  for(let i=0;i<84;i++)wn[pd(addD(td,-1-i)).getDay()]++;
+  const avgD=wd.map((v,i)=>wn[i]?v/wn[i]:0),mx=Math.max(...avgD),mean=avgD.reduce((a,b)=>a+b,0)/7;
+  if(mx>0&&avgD[dow]===mx&&mx>mean*1.3)tips.push('יום '+DAYS[dow]+' הוא בדרך כלל היום שבו אתם מוציאים הכי הרבה, בממוצע '+fmt(mx)+'. שווה לשים לב היום.');
+  /* חיובים צפויים */
+  const up=recurring(rows,td);
+  /* נתונים ישנים */
+  const lastImp=Math.max(0,...S.imports.flatMap(im=>(im.rows||[]).map(r=>+pd(r.d))));
+  if(lastImp&&(pd(td)-lastImp)/864e5>14)tips.push('התנועה האחרונה מהבנק ומהאשראי היא מ-'+ymd(new Date(lastImp)).split('-').reverse().join('/')+'. כדאי לייבא קבצים חדשים, אחרת המספרים לא מעודכנים.');
+  const doy=Math.floor((pd(td)-new Date(pd(td).getFullYear(),0,0))/864e5);
+  tips.push(POOL[doy%POOL.length]);
+  if(!dont.length)dont.push(dow===4||dow===5?'לא ללכת לסופר בלי רשימה לפני סוף השבוע.':'לא לקנות היום משהו לא מתוכנן מעל 200 ₪ בלי לחכות יום.');
+  /* סיכום שבועי */
+  const ws=wkStart(td),W=weekSum(rows,ws,td),pws=addD(ws,-7),P=weekSum(rows,pws,addD(pws,dow)),PF=weekSum(rows,pws,addD(pws,6));
+  const diff=W.vout-P.vout;
+  const cats=Object.entries(W.by).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const cmpCat=cats.map(([c,v])=>{const p=P.by[c]||0;return[c,v,p]});
+  const say=[];say.push('בוקר טוב. '+(daily!==null&&daily>0?'היום אפשר להוציא בערך '+Math.round(daily)+' שקלים.':''));
+  tips.forEach(t=>say.push(t));dont.forEach(t=>say.push('מה לא לעשות היום: '+t));
+  say.push('השבוע נכנסו '+Math.round(W.inc)+' שקלים ויצאו '+Math.round(W.out)+' שקלים. על הוצאות שוטפות יצאו '+Math.round(W.vout)+' שקלים'+(P.vout?', '+(diff>0?Math.round(diff)+' יותר':Math.round(-diff)+' פחות')+' מאשר באותם ימים בשבוע שעבר.':'.'));
+  up.slice(0,4).forEach(u=>say.push('ב'+(+u.d.slice(8))+' לחודש צפוי חיוב של '+u.t.replace(/[‫‬‪]/g,'')+', בערך '+Math.round(u.a)+' שקלים.'));
+  S._say=say.join(' ').replace(/₪/g,'שקלים').replace(/-(\d)/g,'מינוס $1');
+  const dl=ds=>ds.slice(8)+'/'+ds.slice(5,7);
+  $('#v-today').innerHTML=`<div class="grid">
+  <div class="card"><h3 style="margin:0">היום, יום ${DAYS[dow]} ${dl(td)}</h3>
+   ${daily!==null&&daily>0?`<div class="big num" style="margin:6px 0">${fmt(daily)}</div><p class="mut" style="margin-top:0">אפשר להוציא היום על הוצאות שוטפות</p>`:''}
+   <h3 style="margin-top:14px">מה כדאי לעשות</h3>${tips.map(t=>`<div class="tip">${esc(t)}</div>`).join('')}
+   <h3 style="margin-top:14px">מה עדיף לא לעשות</h3>${dont.map(t=>`<div class="tip no">${esc(t)}</div>`).join('')}
+   ${S.plans[m]?'':'<p class="note">עוד לא אישרתם את התוכנית של החודש בלשונית קקיבו, אז החישוב לפי ההצעה של האפליקציה.</p>'}</div>
+  <div class="card"><h3>השבוע (${dl(ws)} עד ${dl(td)})</h3>
+   <div class="plan"><div><span class="mut">נכנס</span><b class="num pos">${fmt(W.inc)}</b></div><div><span class="mut">יצא</span><b class="num">${fmt(W.out)}</b></div></div>
+   <p>על הוצאות שוטפות (בלי שכר דירה, ביטוחים וחשבונות קבועים) יצאו השבוע <b class="num">${fmt(W.vout)}</b>.${P.vout?` באותם ימים בשבוע שעבר: <b class="num">${fmt(P.vout)}</b>, ${diff>0?`כלומר <b class="neg">${fmt(diff)} יותר</b>.`:`כלומר <b class="pos">${fmt(-diff)} פחות</b> 👍`}`:''} <span class="mut">(כל השבוע שעבר: ${fmt(PF.vout)})</span></p>
+   ${cmpCat.length?`<table>${cmpCat.map(([c,v,p])=>`<tr><td>${esc(c)}</td><td class="num">${fmt(v)}</td><td class="mut num">${p?'שבוע שעבר '+fmt(p):''}</td></tr>`).join('')}</table>`:'<p class="mut">עוד אין הוצאות השבוע.</p>'}
+   ${W.big.length?`<h3 style="margin-top:14px">ההוצאות הגדולות של השבוע</h3><table>${W.big.map(x=>`<tr><td class="num mut">${dl(x.d)}</td><td>${esc(x.t)}</td><td class="num">${fmt(-x.a)}</td></tr>`).join('')}</table>`:''}</div>
+  <div class="card pale"><h3>צפוי בשבוע הקרוב</h3>${up.length?`<table>${up.map(u=>`<tr><td class="num mut">${dl(u.d)}</td><td>${esc(u.t)}${u.card?' <span class="mut">(חיוב כרטיס)</span>':''}</td><td class="num">~${fmt(u.a)}</td></tr>`).join('')}</table><p class="note">לפי חיובים שחזרו בחודשים הקודמים באותו תאריך. הסכום משוער.</p>`:'<p class="mut">לא מצאתי חיובים קבועים בשבוע הקרוב.</p>'}</div></div>`;
+}
+function speakToday(){
+  const ss=window.speechSynthesis;if(!ss){flash('הטלפון לא תומך בהקראה');return}
+  if(speaking){ss.cancel();speaking=false;render();return}
+  const u=new SpeechSynthesisUtterance(S._say||'');u.lang='he-IL';u.rate=0.95;
+  const v=ss.getVoices().find(v=>/^(he|iw)/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{speaking=false;render()};ss.cancel();ss.speak(u);speaking=true;render();
+}
+
 /* ---------- מסך קקיבו ---------- */
 let editPlan=false;const kDraft={},jDraft={};
 const QS=[['q1','כמה כסף יש לנו?'],['q2','כמה אנחנו רוצים לחסוך?'],['q3','כמה הוצאנו?'],['q4','איך אנחנו משתפרים?']];
@@ -521,6 +623,7 @@ document.addEventListener('click',async e=>{
   const t=e.target.closest('button,[data-go]');if(!t)return;
   if(t.dataset.t){S.tab=t.dataset.t;render();return}
   if(t.dataset.go){e.preventDefault();S.tab=t.dataset.go;render();scrollTo(0,0);return}
+  if(t.id==='speak'){speakToday();return}
   if(t.id==='kEdit'){editPlan=true;render();return}
   if(t.id==='kCancel'){editPlan=false;render();return}
   if(t.id==='kOk'){const m=S.month,v=id=>Math.max(0,+$('#'+id).value||0);const doc={inc:v('kInc'),fix:v('kFix'),save:v('kSave'),wk:(S.plans[m]&&S.plans[m].wk)||{},by:S.me||'',at:Date.now()};
