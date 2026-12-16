@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-14",
+ "broker": "חשבון דמו מקומי",
+ "live": false,
+ "equity": 30000,
+ "cash": 30000,
+ "positions": {},
+ "top10": [
+  {
+   "symbol": "BIIB",
+   "final": 1.954,
+   "scenario": {
+    "mean": 0.0524,
+    "median": 0.0466,
+    "p5": -0.0912,
+    "p95": 0.2098,
+    "prob_loss": 0.289,
+    "prob_up10": 0.286,
+    "cvar5": -0.1279,
+    "vol_annual": 0.3837,
+    "max_drawdown_1y": -0.1434
+   }
+  },
+  {
+   "symbol": "REGN",
+   "final": 1.467,
+   "scenario": {
+    "mean": 0.0315,
+    "median": 0.029,
+    "p5": -0.1172,
+    "p95": 0.1948,
+    "prob_loss": 0.3845,
+    "prob_up10": 0.2205,
+    "cvar5": -0.1521,
+    "vol_annual": 0.3307,
+    "max_drawdown_1y": -0.2585
+   }
+  },
+  {
+   "symbol": "PANW",
+   "final": 1.282,
+   "scenario": {
+    "mean": 0.0934,
+    "median": 0.0778,
+    "p5": -0.195,
+    "p95": 0.4283,
+    "prob_loss": 0.3365,
+    "prob_up10": 0.456,
+    "cvar5": -0.2447,
+    "vol_annual": 0.5495,
+    "max_drawdown_1y": -0.2694
+   }
+  },
+  {
+   "symbol": "AMGN",
+   "final": 0.77,
+   "scenario": {
+    "mean": 0.037,
+    "median": 0.0375,
+    "p5": -0.0969,
+    "p95": 0.1691,
+    "prob_loss": 0.325,
+    "prob_up10": 0.2115,
+    "cvar5": -0.1294,
+    "vol_annual": 0.2923,
+    "max_drawdown_1y": -0.1657
+   }
+  },
+  {
+   "symbol": "TGT",
+   "final": 0.502,
+   "scenario": {
+    "mean": 0.0553,
+    "median": 0.0522,
+    "p5": -0.0715,
+    "p95": 0.2027,
+    "prob_loss": 0.2655,
+    "prob_up10": 0.288,
+    "cvar5": -0.1016,
+    "vol_annual": 0.3158,
+    "max_drawdown_1y": -0.1288
+   }
+  },
+  {
+   "symbol": "V",
+   "final": 0.1,
+   "scenario": {
+    "mean": 0.0209,
+    "median": 0.0192,
+    "p5": -0.0748,
+    "p95": 0.1263,
+    "prob_loss": 0.3775,
+    "prob_up10": 0.1025,
+    "cvar5": -0.0973,
+    "vol_annual": 0.2257,
+    "max_drawdown_1y": -0.1718
+   }
+  },
+  {
+   "symbol": "CHKP",
+   "final": 0.073,
+   "scenario": {
+    "mean": 0.0011,
+    "median": 0.0006,
+    "p5": -0.1899,
+    "p95": 0.194,
+    "prob_loss": 0.4985,
+    "prob_up10": 0.2025,
+    "cvar5": -0.2333,
+    "vol_annual": 0.4325,
+    "max_drawdown_1y": -0.4163
+   }
+  },
+  {
+   "symbol": "MA",
+   "final": -0.024,
+   "scenario": {
+    "mean": 0.0165,
+    "median": 0.0127,
+    "p5": -0.0845,
+    "p95": 0.1262,
+    "prob_loss": 0.423,
+    "prob_up10": 0.113,
+    "cvar5": -0.1049,
+    "vol_annual": 0.2324,
+    "max_drawdown_1y": -0.1848
+   }
+  },
+  {
+   "symbol": "ABNB",
+   "final": -0.027,
+   "scenario": {
+    "mean": 0.0313,
+    "median": 0.0224,
+    "p5": -0.1246,
+    "p95": 0.2258,
+    "prob_loss": 0.412,
+    "prob_up10": 0.2255,
+    "cvar5": -0.1524,
+    "vol_annual": 0.3857,
+    "max_drawdown_1y": -0.2148
+   }
+  },
+  {
+   "symbol": "LLY",
+   "final": -0.04,
+   "scenario": {
+    "mean": 0.0295,
+    "median": 0.0242,
+    "p5": -0.1127,
+    "p95": 0.1907,
+    "prob_loss": 0.381,
+    "prob_up10": 0.205,
+    "cvar5": -0.1426,
+    "vol_annual": 0.3494,
+    "max_drawdown_1y": -0.2305
+   }
+  }
+ ],
+ "proposal": {
+  "id": "2026-12-14-6ce760",
+  "issue": 2,
+  "orders": 10,
+  "status": "pending"
+ }
+}

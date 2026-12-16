@@ -1,0 +1,108 @@
+{
+ "id": "2026-12-14-6ce760",
+ "created_at": "2026-12-16T13:09:36.596193+00:00",
+ "expires_at": "2026-12-17T19:09:36.596193+00:00",
+ "broker": "חשבון דמו מקומי",
+ "live": false,
+ "equity": 30000,
+ "cash": 30000,
+ "orders": [
+  {
+   "side": "buy",
+   "symbol": "BIIB",
+   "notional": 2937.06,
+   "ref_price": 300.32,
+   "est_usd": 2937.06,
+   "reason": "מקום 1 בדירוג הסופי",
+   "client_id": "inv-20261214-0"
+  },
+  {
+   "side": "buy",
+   "symbol": "REGN",
+   "notional": 2937.06,
+   "ref_price": 1034.47,
+   "est_usd": 2937.06,
+   "reason": "מקום 2 בדירוג הסופי",
+   "client_id": "inv-20261214-1"
+  },
+  {
+   "side": "buy",
+   "symbol": "PANW",
+   "notional": 2937.06,
+   "ref_price": 430.13,
+   "est_usd": 2937.06,
+   "reason": "מקום 3 בדירוג הסופי",
+   "client_id": "inv-20261214-2"
+  },
+  {
+   "side": "buy",
+   "symbol": "AMGN",
+   "notional": 2937.06,
+   "ref_price": 474.83,
+   "est_usd": 2937.06,
+   "reason": "מקום 4 בדירוג הסופי",
+   "client_id": "inv-20261214-3"
+  },
+  {
+   "side": "buy",
+   "symbol": "TGT",
+   "notional": 2937.06,
+   "ref_price": 162.87,
+   "est_usd": 2937.06,
+   "reason": "מקום 5 בדירוג הסופי",
+   "client_id": "inv-20261214-4"
+  },
+  {
+   "side": "buy",
+   "symbol": "V",
+   "notional": 2937.06,
+   "ref_price": 428.69,
+   "est_usd": 2937.06,
+   "reason": "מקום 6 בדירוג הסופי",
+   "client_id": "inv-20261214-5"
+  },
+  {
+   "side": "buy",
+   "symbol": "CHKP",
+   "notional": 2937.06,
+   "ref_price": 169.08,
+   "est_usd": 2937.06,
+   "reason": "מקום 7 בדירוג הסופי",
+   "client_id": "inv-20261214-6"
+  },
+  {
+   "side": "buy",
+   "symbol": "MA",
+   "notional": 2937.06,
+   "ref_price": 656.65,
+   "est_usd": 2937.06,
+   "reason": "מקום 8 בדירוג הסופי",
+   "client_id": "inv-20261214-7"
+  },
+  {
+   "side": "buy",
+   "symbol": "ABNB",
+   "notional": 2937.06,
+   "ref_price": 185.78,
+   "est_usd": 2937.06,
+   "reason": "מקום 9 בדירוג הסופי",
+   "client_id": "inv-20261214-8"
+  },
+  {
+   "side": "buy",
+   "symbol": "LLY",
+   "notional": 2937.06,
+   "ref_price": 1363.35,
+   "est_usd": 2937.06,
+   "reason": "מקום 10 בדירוג הסופי",
+   "client_id": "inv-20261214-9"
+  }
+ ],
+ "sha": "6ce760a77b78c6ea",
+ "status": "pending",
+ "max_price_drift": 0.03,
+ "paths": 2000,
+ "rebalance": true,
+ "date": "2026-12-14",
+ "issue": 2
+}
