@@ -1,0 +1,11 @@
+{
+  "start_capital_ils": 100000,
+  "goal_ils": 1000000,
+  "goal_months": 6,
+  "top_n": 10,
+  "keep_rank": 20,
+  "rebalance_days": 5,
+  "trail_stop_pct": 0.15,
+  "fee_rate": 0.001,
+  "min_dollar_volume": 50000000
+}

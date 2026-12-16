@@ -1,0 +1,782 @@
+{
+  "schemaVersion": "1.0",
+  "skill": "shekel-currency-converter",
+  "generated_at": "2026-10-18T12:00:00Z",
+  "claims": [
+    {
+      "claim_id": "json-endpoint-shape",
+      "claim": "The live JSON endpoint https://www.boi.org.il/PublicApi/GetExchangeRates returns an exchangeRates array of objects with key, currentExchangeRate, currentChange, unit and lastUpdate.",
+      "source_url": "https://www.boi.org.il/PublicApi/GetExchangeRates",
+      "raw_snippet": "{ \"key\": \"USD\", \"currentExchangeRate\": 3.089, \"currentChange\": -0.4511762810183693200128907500, \"unit\": 1, \"lastUpdate\": \"2026-10-16T09:22:04.9223221Z\" }",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "scripts/fetch_rates.py"
+      ],
+      "verified_via": "api (live JSON is compact with no whitespace and changes daily; snippet is the 2026-10-18 response object pretty-printed, values verbatim)",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "json-fourteen-currencies",
+      "claim": "The Bank of Israel publishes a representative rate for exactly 14 currencies: USD, GBP, JPY, EUR, AUD, CAD, DKK, NOK, ZAR, SEK, CHF, JOD, LBP, EGP.",
+      "source_url": "https://www.boi.org.il/PublicApi/GetExchangeRates",
+      "raw_snippet": "{ \"key\": \"EGP\", \"currentExchangeRate\": 0.0578, \"currentChange\": -0.1727115716753022452504317800, \"unit\": 1, \"lastUpdate\": \"2026-10-16T09:22:04.9223221Z\" }",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/currency-codes.md",
+        "scripts/fetch_rates.py"
+      ],
+      "verified_via": "api (live JSON is compact with no whitespace and changes daily; snippet is the 2026-10-18 response object pretty-printed, values verbatim)",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "json-units",
+      "claim": "Units vary by currency: JPY is quoted per 100 units, LBP per 10, the others per 1; the SDMX UNIT_MULT exponent agrees (USD 0, JPY 2, LBP 1).",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_JPY_ILS?startPeriod=2025-12-24&endPeriod=2026-01-09&format=csv&labels=both",
+      "raw_snippet": "2,מאות,,2025-12-31,2.0365,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "lbp-unit-mult",
+      "claim": "The Lebanese pound series has UNIT_MULT 1 (per 10 units) and is published as 0.0003, a single significant figure. Printed at four decimals the per-unit rate collapses to 0.0000 NIS (0.0000 ₪), which the skill warns about.",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_LBP_ILS?startPeriod=2026-08-17&endPeriod=2026-08-28&format=csv&labels=both",
+      "raw_snippet": "1,עשרות,,2026-08-26,0.0003,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "json-date-ignored",
+      "claim": "The JSON endpoint ignores ?date=: a request with date=2025-01-15 on 2026-10-18 returned the 2026-10-16 publication (USD 3.089, lastUpdate 2026-10-16T09:22:04Z).",
+      "source_url": "https://www.boi.org.il/PublicApi/GetExchangeRates?date=2025-01-15",
+      "raw_snippet": "{ \"key\": \"USD\", \"currentExchangeRate\": 3.089, \"currentChange\": -0.4511762810183693200128907500, \"unit\": 1, \"lastUpdate\": \"2026-10-16T09:22:04.9223221Z\" }",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md"
+      ],
+      "verified_via": "api (live JSON is compact with no whitespace and changes daily; snippet is the 2026-10-18 response object pretty-printed, values verbatim)",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "xml-feed-redirects",
+      "claim": "The legacy https://www.boi.org.il/currency.xml returns HTTP 301 to https://boi.org.il/PublicApi/GetExchangeRates and serves no XML.",
+      "source_url": "https://www.boi.org.il/currency.xml",
+      "raw_snippet": "{ \"key\": \"USD\", \"currentExchangeRate\": 3.089, \"currentChange\": -0.4511762810183693200128907500, \"unit\": 1, \"lastUpdate\": \"2026-10-16T09:22:04.9223221Z\" }",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md"
+      ],
+      "verified_via": "api (live JSON is compact with no whitespace and changes daily; snippet is the 2026-10-18 response object pretty-printed, values verbatim)",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "json-negative-control",
+      "claim": "An undefined sibling path on the same API returns 404, so a 200 from GetExchangeRates is meaningful.",
+      "source_url": "https://www.boi.org.il/PublicApi/GetExchangeRatesXYZ",
+      "raw_snippet": "HTTP 404 Not Found for /PublicApi/GetExchangeRatesXYZ",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "references/domain-checklist.md"
+      ],
+      "verified_via": "api (curl 2026-10-18 HTTP 404; SDMX RER_XXX_ILS also 404)",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "sdmx-series",
+      "claim": "Historical rates come from the SDMX EXR dataflow RER_<CUR>_ILS as CSV with TIME_PERIOD and OBS_VALUE columns. Base path https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/ ; reference link https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startPeriod=2026-10-01&endPeriod=2026-10-16&format=csv&labels=both",
+      "raw_snippet": "COMMENTS,TIME_PERIOD,OBS_VALUE,RELEASE_STATUS,שחרור תצפית",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "sdmx-weekend-gap",
+      "claim": "The SDMX series has no rows for Saturdays and Sundays: 2026-10-09 (Friday) is followed directly by 2026-10-12 (Monday).",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startPeriod=2026-10-01&endPeriod=2026-10-16&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,2026-10-09,3.055,YP,תצפית משוחררת לציבור ופנימית ( Public)\nRER_USD_ILS,\"שער יציג דולר ארה\"\"ב - שקל\",D,יומי,USD,\"דולר ארה\"\"ב\",ILS,\"ש\"\"ח\",ILS,\"ש\"\"ח\",OF00,שער יציג,BOI_MRKT,בנק ישראל - חטיבת השווקים,V,אחר,F,לא סודי,Y,כן,0,יחידות,,2026-10-12",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md"
+      ]
+    },
+    {
+      "claim_id": "sdmx-new-year-walkback",
+      "claim": "There is no observation for 2026-01-01 (New Year's Day) or 2025-12-25 (Christmas); the last earlier publications are 2025-12-31 (USD 3.19) and 2025-12-24.",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startPeriod=2025-12-15&endPeriod=2026-01-09&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,2025-12-24,3.186,YP,תצפית משוחררת לציבור ופנימית ( Public)\nRER_USD_ILS,\"שער יציג דולר ארה\"\"ב - שקל\",D,יומי,USD,\"דולר ארה\"\"ב\",ILS,\"ש\"\"ח\",ILS,\"ש\"\"ח\",OF00,שער יציג,BOI_MRKT,בנק ישראל - חטיבת השווקים,V,אחר,F,לא סודי,Y,כן,0,יחידות,,2025-12-29",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/domain-checklist.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "sdmx-dec31",
+      "claim": "USD representative rate published 2025-12-31 was 3.19, followed next by 2026-01-02.",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startPeriod=2025-12-15&endPeriod=2026-01-09&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,2025-12-31,3.19,YP,תצפית משוחררת לציבור ופנימית ( Public)\nRER_USD_ILS,\"שער יציג דולר ארה\"\"ב - שקל\",D,יומי,USD,\"דולר ארה\"\"ב\",ILS,\"ש\"\"ח\",ILS,\"ש\"\"ח\",OF00,שער יציג,BOI_MRKT,בנק ישראל - חטיבת השווקים,V,אחר,F,לא סודי,Y,כן,0,יחידות,,2026-01-02",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/domain-checklist.md"
+      ]
+    },
+    {
+      "claim_id": "sdmx-pre-reform",
+      "claim": "The SDMX USD series reads 0.2028 for 1984-06-01, i.e. pre-reform values are expressed in new-shekel terms.",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startPeriod=1984-05-21&endPeriod=1984-06-01&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,1984-06-01,0.2028,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "scripts/fetch_rates.py",
+        "references/boi-api-guide.md"
+      ]
+    },
+    {
+      "claim_id": "new-shekel-reform",
+      "claim": "On September 4, 1985 the new sheqel, equal to 1,000 old sheqalim, became the currency of Israel.",
+      "source_url": "https://boi.org.il/en/economic-roles/banknotes-and-coins/first-series-of-the-new-sheqel/",
+      "raw_snippet": "On September 4, 1985 the new sheqel, equal to 1,000 old sheqalim, became the currency of Israel.",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "scripts/fetch_rates.py",
+        "references/boi-api-guide.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "iso-ilr",
+      "claim": "The old shekel had ISO 4217 code ILR and was in use from 1980-02-24 (when it replaced the Israeli pound, ILP) to 1985-12-31; the new shekel is ILS.",
+      "source_url": "https://en.wikipedia.org/wiki/ISO_4217",
+      "raw_snippet": "ILR 376 2 Israeli shekel 1980-02-24 1985-12-31 ILS",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "illustrative-usd-2026-08-26",
+      "claim": "Illustrative USD representative rate published 2026-08-26: 2.972 (labelled illustrative; rates move daily). Shown in the body as about 2.97 NIS (2.97 ₪) per USD; 1000 NIS (1000 ₪) appears only as a worked amount.",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startPeriod=2026-08-17&endPeriod=2026-08-28&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,2026-08-26,2.972,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "illustrative-eur-2026-08-26",
+      "claim": "Illustrative EUR representative rate published 2026-08-26: 3.4685 (labelled illustrative; rates move daily).",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_EUR_ILS?startPeriod=2026-08-17&endPeriod=2026-08-28&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,2026-08-26,3.4685,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "references/currency-codes.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "illustrative-gbp-2026-08-26",
+      "claim": "Illustrative GBP representative rate published 2026-08-26: 4.0511 (labelled illustrative; rates move daily).",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_GBP_ILS?startPeriod=2026-08-17&endPeriod=2026-08-28&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,2026-08-26,4.0511,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "references/currency-codes.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "illustrative-jpy-2026-08-26",
+      "claim": "Illustrative JPY representative rate published 2026-08-26: 1.8684 (labelled illustrative; rates move daily). Shown in the body as about 1.87 NIS (1.87 ₪) per 100 JPY.",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_JPY_ILS?startPeriod=2026-08-17&endPeriod=2026-08-28&format=csv&labels=both",
+      "raw_snippet": "2,מאות,,2026-08-26,1.8684,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "illustrative-chf-2026-08-26",
+      "claim": "Illustrative CHF representative rate published 2026-08-26: 3.697 (labelled illustrative; rates move daily).",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_CHF_ILS?startPeriod=2026-08-17&endPeriod=2026-08-28&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,2026-08-26,3.697,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "references/currency-codes.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "illustrative-cad-2026-08-26",
+      "claim": "Illustrative CAD representative rate published 2026-08-26: 2.1441 (labelled illustrative; rates move daily).",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_CAD_ILS?startPeriod=2026-08-17&endPeriod=2026-08-28&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,2026-08-26,2.1441,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "illustrative-aud-2026-08-26",
+      "claim": "Illustrative AUD representative rate published 2026-08-26: 2.1357 (labelled illustrative; rates move daily).",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_AUD_ILS?startPeriod=2026-08-17&endPeriod=2026-08-28&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,2026-08-26,2.1357,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "illustrative-usd-lastupdate",
+      "claim": "Example JSON object: the 2026-10-16 publication of USD carried currentExchangeRate 3.089, currentChange -0.4511762810183693200128907500 (a percentage move, not a NIS delta) and lastUpdate 2026-10-16T09:22:04.9223221Z (12:22 Israel time, a Friday).",
+      "source_url": "https://www.boi.org.il/PublicApi/GetExchangeRates",
+      "raw_snippet": "{ \"key\": \"USD\", \"currentExchangeRate\": 3.089, \"currentChange\": -0.4511762810183693200128907500, \"unit\": 1, \"lastUpdate\": \"2026-10-16T09:22:04.9223221Z\" }",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ],
+      "verified_via": "api (live JSON is compact with no whitespace and changes daily; snippet is the 2026-10-18 response object pretty-printed, values verbatim)",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "illustrative-jpy-2025-12-31",
+      "claim": "JPY representative rate published 2025-12-31 was 2.0365 per 100 yen.",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_JPY_ILS?startPeriod=2025-12-24&endPeriod=2026-01-09&format=csv&labels=both",
+      "raw_snippet": "2,מאות,,2025-12-31,2.0365,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "boi-publication-time",
+      "claim": "The representative exchange rate is currently published soon after 15:15 (or soon after 12:15 on Fridays, holiday eves and some other Jewish holidays); the time is not fixed.",
+      "source_url": "https://www.boi.org.il/en/economic-roles/financial-markets/explanatory-notes-to-the-representative-exchange-rates/",
+      "raw_snippet": "The representative exchange rate is currently published soon after 15:15 (or soon after 12:15 on Fridays, holiday eves and some other Jewish holidays).",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/domain-checklist.md",
+        "scripts/fetch_rates.py"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "boi-no-rate-days",
+      "claim": "No representative rates on Saturdays, Sundays, Israeli holidays, Christmas Day, New Year's Day and Easter; the Bank has no obligation to publish on any specific date.",
+      "source_url": "https://www.boi.org.il/en/economic-roles/financial-markets/explanatory-notes-to-the-representative-exchange-rates/",
+      "raw_snippet": "There are no representative rates on Saturdays, Sundays, Israeli holidays, Christmas Day, New Year's Day and Easter",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/domain-checklist.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "boi-single-rate",
+      "claim": "The Bank calculates representative rates once a day on foreign-currency business days; one rate per currency per day, no separate buy and sell rate. The BOI exchange-rates landing page is https://www.boi.org.il/en/economic-roles/financial-markets/exchange-rates/ (JS-rendered; cited only as a navigation link).",
+      "source_url": "https://www.boi.org.il/en/economic-roles/financial-markets/explanatory-notes-to-the-representative-exchange-rates/",
+      "raw_snippet": "The Bank of Israel calculates representative exchange rates once a day on foreign-currency business days only",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/domain-checklist.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-scope",
+      "claim": "The Income Tax Rules (Conversion to NIS of Amounts Originating Outside Israel), 5764-2003, define foreign income by reference to section 199 of the Ordinance.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "\"הכנסת חוץ\" ו\"מסי חוץ\" – כהגדרתם בסעיף 199 לפקודה",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md",
+        "references/boi-api-guide.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-walkback-usd-cross",
+      "claim": "Rule 1: the representative rate for a day with no publication is the last rate published before that day; a currency the BOI does not publish is computed from its conversion rate to the US dollar.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "ואם לא פרסם שער באותו יום – השער האחרון שפרסם לפני אותו יום; ואולם אם בנק ישראל אינו מפרסם שער לאותו מטבע, יחושב שערו לפי שער ההמרה של אותו מטבע לדולר של ארה\"ב",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-2-business",
+      "claim": "Rule 2: foreign business/professional income and expenses are translated at the rate on the date produced, accrued or incurred and on the date received or paid.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "במועד שבו הופקה, נצמחה או הוצאה ובמועד שבו התקבלה או שולמה",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-3-passive",
+      "claim": "Rule 3(a): passive foreign income is translated at the rate on the day it was paid or received.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "הכנסה פסיבית, תתורגם לשקלים חדשים לפי שערו היציג של המטבע, ביום שבו שולמה ההכנסה או שהתקבלה",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-6-foreign-tax",
+      "claim": "Rule 6: foreign tax paid during or before the tax year at the payment-date rate; after the year but within 24 months at the year-end rate; later at the payment-date rate.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "לא יאוחר מעשרים וארבעה חודשים מתום שנת המס – בתום שנת המס",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-7-capital-gain",
+      "claim": "Rule 7: original cost at the rate on the acquisition date or payment date, whichever earlier; proceeds at the rate on the sale date or date payment received, whichever earlier.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "מחירו המקורי של נכס, יתורגם לשקלים חדשים לפי שערו היציג של המטבע ביום הרכישה או במועד התשלום, לפי המוקדם",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "vat-24-service",
+      "claim": "VAT Law s.24: on a service the VAT charge arises on receipt of the consideration and on the amount received. (Hebrew body: סעיף 24.)",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "בשירות חל החיוב במס עם קבלת התמורה ועל הסכום שהתקבל",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md"
+      ]
+    },
+    {
+      "claim_id": "vat-29-1a",
+      "claim": "VAT Law s.29(1a): a service by a dealer whose turnover exceeds NIS 15 million a year and who must keep books under Schedule 11 of the Bookkeeping Instructions is charged when the service is given. (Hebrew body: סעיף 29(1א).)",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "עוסק שמחזור העסקאות שלו עולה על 15 מיליון שקלים חדשים בשנה וחלה עליו החובה לנהל פנקסי חשבונות",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md"
+      ]
+    },
+    {
+      "claim_id": "vat-30a5",
+      "claim": "VAT Law s.30(a)(5): zero rate for a service to a foreign resident, excluding a service given in practice also to an Israeli resident in Israel. (Hebrew body: סעיף 30(א)(5).)",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "מתן שירות לתושב חוץ, למעט שירות ששר האוצר קבע לענין זה; לא יראו שירות כניתן לתושב חוץ כאשר נושא ההסכם הוא מתן השירות בפועל, נוסף על תושב החוץ, גם לתושב ישראל בישראל",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/domain-checklist.md"
+      ]
+    },
+    {
+      "claim_id": "vat-26a-goods",
+      "claim": "VAT Law s.26(a): on imported goods the charge arises on release from customs supervision. (Hebrew body: סעיף 26(א).)",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "ביבוא טובין, למעט טובין כאמור בסעיף קטן (ב), חל החיוב במס עם פדייתם מפיקוח רשות המכס",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "vat-11a-base",
+      "claim": "VAT Law s.11(a): the price of imported goods is their customs value plus customs duty and any other tax or levy on the import. (Hebrew body: סעיף 11(א).)",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "בתוספת המכס וכל מס או היטל אחר החלים על היבוא",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md"
+      ]
+    },
+    {
+      "claim_id": "vat-26b-intangible",
+      "claim": "VAT Law s.26(b): imports of intangible goods (and printed matter by post) are charged when the foreign currency is bought from a financial institution to pay for them, or transferred to the seller, whichever earlier. (Hebrew body: סעיף 26(ב).)",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "ביבוא טובין בלתי מוחשיים וביבוא עתונים, כתבי עת ודברי דפוס אחרים המיובאים בדואר, חל החיוב במס עם רכישת מטבע החוץ אצל מוסד כספי",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/domain-checklist.md",
+        "references/currency-codes.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "vat-11b-purchase-rate",
+      "claim": "VAT Law s.11(b): the price of such goods is the shekel consideration at the currency's purchase rate at the time it was bought or transferred abroad, whichever earlier. (Hebrew body: סעיף 11(ב).)",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "הוא התמורה בלירות ישראליות של מטבע החוץ לפי שער הקניה שלו בעת רכישת המטבע",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "vat-reg-6d",
+      "claim": "VAT Regulations reg. 6D: where the seller or service provider is a foreign resident, the duty to pay the VAT falls on the buyer. (Hebrew body: תקנה 6ד.)",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "והמוכר או נותן השירות הוא תושב חוץ, תחול חובת תשלום המס על הקונה",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/domain-checklist.md"
+      ]
+    },
+    {
+      "claim_id": "ordinance-88-index",
+      "claim": "Income Tax Ordinance s.88: for a security held by an individual denominated in or linked to foreign currency, the exchange rate is treated as the index. (Hebrew body: סעיף 88 לפקודה.)",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94&action=raw",
+      "raw_snippet": "לענין נייר ערך בידי יחיד, הנקוב במטבע חוץ או שערכו צמוד למטבע חוץ, יראו את שער המטבע כמדד",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/domain-checklist.md"
+      ]
+    },
+    {
+      "claim_id": "customs-rule-1",
+      "claim": "Customs Rules (Calculation of Price Denominated in Foreign Currency), 5749-1989, Rule 1: the representative rate for customs is the BOI representative rate plus 0.5%. The 0.5% figure itself is evidenced by the customs-query-system and customs-service-page entries (the PDF text layer splits it across a bidi run). Arithmetic: customs rate = BOI rate x 1.005. It is a percentage, not an addition of 0.5 NIS (0.5 ₪), which the skill names as the wrong reading.",
+      "source_url": "https://www.gov.il/BlobFolder/service/exchange-rate/he/Service_Pages_Customs_Foreign-currency.pdf",
+      "raw_snippet": "השער היציג של מטבע החוץ שמפרסם בנק ישראל",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "customs-rule-2a",
+      "claim": "Rule 2(a): goods released between Tuesday and the following Monday use the representative rate published on the preceding Friday, or the last rate before it if none was published that Friday.",
+      "source_url": "https://www.gov.il/BlobFolder/service/exchange-rate/he/Service_Pages_Customs_Foreign-currency.pdf",
+      "raw_snippet": "יחושב במטבע ישראלי לפי השער היציג שפורסם ביום ו' שקדם ליום ג' האמור",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "customs-rule-2b",
+      "claim": "Rule 2(b): a cumulative change of 3% or more between the preceding Friday and release switches to the release-day rate.",
+      "source_url": "https://www.gov.il/BlobFolder/service/exchange-rate/he/Service_Pages_Customs_Foreign-currency.pdf",
+      "raw_snippet": "חל שינוי בשער היציג בשיעור מצטבר של 3% לפחות",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md",
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "customs-query-system",
+      "claim": "The Tax Authority's currency-rate query system at https://www.gov.il/apps/taxes/currencyGates/ shows customs rates: the published rate plus 0.5% under the Customs Rules.",
+      "source_url": "https://www.gov.il/apps/taxes/currencyGates/",
+      "raw_snippet": "(שער המטבע שפורסם בתוספת 0.5%, לפי כללי המכס)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md",
+        "references/domain-checklist.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "customs-service-page",
+      "claim": "The gov.il service page states that for goods imported into Israel priced in foreign currency, as a rule the currency rate is the BOI representative rate plus 0.5%.",
+      "source_url": "https://www.gov.il/he/service/exchange-rate",
+      "raw_snippet": "ביבוא מוצרים לישראל, שמחירם קבוע במטבע חוץ, ככלל, שער המטבע מחושב לפי השער היציג של בנק ישראל בתוספת של 0.5%.",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "references/domain-checklist.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "ssl-sectigo-r46",
+      "claim": "edge.boi.gov.il presents a chain ending in Sectigo Public Server Authentication Root R46 (verified with openssl s_client 2026-10-18); /etc/ssl/cert.pem on the test Mac had 0 occurrences of that root, certifi 2025.07.14 had it.",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS",
+      "raw_snippet": "2 s:C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root R46",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "scripts/fetch_rates.py"
+      ],
+      "verified_via": "api (openssl s_client -showcerts and grep of both CA bundles, 2026-10-18)",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "nis-format",
+      "claim": "Unicode CLDR Hebrew currency pattern places the sign after the number with comma grouping and period decimal (1,234.56 ₪; 1234.56 NIS); English usage puts ₪ before.",
+      "source_url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/he/numbers.json",
+      "raw_snippet": "\"standard\": \"‏#,##0.00 ‏¤;‏-#,##0.00 ‏¤\",",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md"
+      ]
+    },
+    {
+      "claim_id": "boi-no-legal-standing",
+      "claim": "BOI explanatory notes: representative rates have no official or legal standing and bind a contract only if stipulated in advance.",
+      "source_url": "https://www.boi.org.il/en/economic-roles/financial-markets/explanatory-notes-to-the-representative-exchange-rates/",
+      "raw_snippet": "The rates have no official or legal standing, and are not published in the Official Gazette.",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "references/boi-api-guide.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-3b-principal",
+      "claim": "Rule 3(b): for foreign-source interest or linkage income, the investment is also translated at the investment date and at the end of each tax year or on realisation, whichever is earlier.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "בתום כל שנת מס או במועד מימוש ההשקעה, לפי המוקדם",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-3c-late-passive",
+      "claim": "Rule 3(c): passive income paid after the year in which it was reported is translated at that year-end rate and at the payment-date rate.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "תתורגם ההכנסה לשקלים חדשים לפי שערו היציג של המטבע בתום שנת המס שבה דווחה וביום התשלום",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-4-fpc",
+      "claim": "Rule 4: a foreign professional company's taxable income and losses are translated at the rate at the end of its tax year.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "תתורגם לשקלים חדשים לפי שערו היציג של המטבע בתום שנת המס שלה",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "rules-5-cfc",
+      "claim": "Rule 5: a CFC's undistributed profits and the related credit are translated at the rate at the end of the CFC's assessment period.",
+      "source_url": "https://www.nevo.co.il/law_html/law01/999_233.htm",
+      "raw_snippet": "יתורגמו לשקלים חדשים לפי שערו היציג של המטבע בתום תקופת השומה של החברה הנשלטת הזרה",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md"
+      ],
+      "verified_via": "browser",
+      "verified_at": "2026-10-18"
+    },
+    {
+      "claim_id": "customs-rule-2-any-amount",
+      "claim": "Customs Rules Rule 2: the rule covers the price of goods or any other amount to be taken into account under customs law, denominated in foreign currency.",
+      "source_url": "https://www.gov.il/BlobFolder/service/exchange-rate/he/Service_Pages_Customs_Foreign-currency.pdf",
+      "raw_snippet": "מחירם של טובין, או כל סכום אחר שיש להביאו בחשבון לענין דיני המכס",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md"
+      ]
+    },
+    {
+      "claim_id": "customs-rule-2b-fallback",
+      "claim": "Rule 2(b) fallback: if no representative rate including the change was published on the release day, the rate including the change published by the Ministry of Finance, plus 0.5%.",
+      "source_url": "https://www.gov.il/BlobFolder/service/exchange-rate/he/Service_Pages_Customs_Foreign-currency.pdf",
+      "raw_snippet": "יחושב המחיר על פי השער הכולל את השינוי שפרסם משרד האוצר",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md"
+      ]
+    },
+    {
+      "claim_id": "vat-reg-6d-invoice",
+      "claim": "Reg. 6D exception: the buyer pays unless the buyer holds an invoice for the transaction.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "תחול חובת תשלום המס על הקונה, זולת אם ברשותו של הקונה חשבונית בשל העסקה",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/boi-api-guide.md"
+      ]
+    },
+    {
+      "claim_id": "vat-29-1a-special",
+      "claim": "s.29(1a) also covers services in special-relations transactions, with no set price, or for non-cash consideration.",
+      "source_url": "https://he.wikisource.org/w/index.php?title=%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3&action=raw",
+      "raw_snippet": "בשירות שניתן בעסקה שמחירה מושפע מיחסים מיוחדים בין הצדדים, או שלא נקבע לה מחיר או שתמורתה כולה או מקצתה איננה בכסף",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md"
+      ]
+    },
+    {
+      "claim_id": "sdmx-1979",
+      "claim": "The SDMX USD series reaches back to 1979: 1979-12-03 reads 0.003309 (new-shekel terms), cited in the script docstring.",
+      "source_url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?startPeriod=1979-11-20&endPeriod=1979-12-05&format=csv&labels=both",
+      "raw_snippet": "0,יחידות,,1979-12-03,0.003309,YP,תצפית משוחררת לציבור ופנימית ( Public)",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "scripts/fetch_rates.py"
+      ]
+    },
+    {
+      "claim_id": "nis-format-en",
+      "claim": "Unicode CLDR English currency pattern places the sign before the number (₪1,234.56).",
+      "source_url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/en/numbers.json",
+      "raw_snippet": "\"standard\": \"¤#,##0.00\",",
+      "fetched_at": "2026-10-18T12:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/currency-codes.md",
+        "references/domain-checklist.md"
+      ]
+    }
+  ]
+}

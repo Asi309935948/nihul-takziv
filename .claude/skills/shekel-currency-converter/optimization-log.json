@@ -1,0 +1,110 @@
+{
+  "skill": "shekel-currency-converter",
+  "cycles": [
+    {
+      "date": "2026-06-03",
+      "from_version": "1.2.1",
+      "to_version": "2.0.0",
+      "type": "major",
+      "summary": "Data-source migration. The XML feed (currency.xml) is dead and the XML parsing the skill taught was fabricated. Migrated current rates to the live JSON endpoint (PublicApi/GetExchangeRates) and historical/tax-date rates to the BOI SDMX EXR series (the JSON ?date= param is ignored). Corrected the currency count (14, not 30+), the publish schedule (Mon-Thu soon after 15:15 / Fri soon after 12:15, no Sat/Sun/holidays, not Sunday-Thursday), documented currentChange as a percent, added the import-VAT customs-rate caveat and the tax-date rule, added a Reference Links table, refreshed stale example rates to labeled illustrative values, and rewrote fetch_rates.py to actually fetch JSON + SDMX with publication-day walk-back. Created evidence.json (cited claims) and this log. Routing description updated (eval gate applies).",
+      "changes": [
+        "SKILL.md + SKILL_HE.md: Step 2 rewritten (JSON + SDMX), new tax-date section, Reference Links table, corrected gotchas/troubleshooting, illustrative example rates.",
+        "metadata.json: version 1.2.1 -> 2.0.0; display_description (both langs) rewritten.",
+        "references/boi-api-guide.md: XML block replaced with JSON shape + SDMX + customs caveat + 14-currency list.",
+        "references/currency-codes.md: 14-currency list, illustrative labeled rates, import-VAT customs caveat.",
+        "scripts/fetch_rates.py: JSON fetch + SDMX historical with walk-back; sample rates refreshed; --date now functional.",
+        "evidence.json + optimization-log.json created."
+      ],
+      "deferrals": [
+        "Did not add a Tax Authority customs-rate live-lookup helper to fetch_rates.py (the gov.il exchange-rate query system has no documented public JSON API; the skill instead points users to the weekly customs rate in prose). Defer until a stable customs-rate endpoint is confirmed.",
+        "Did not enumerate per-currency typical-range tables for all 14 currencies in currency-codes.md (kept the 6 primary ones); low value, daily-moving figures."
+      ]
+    },
+    {
+      "date": "2026-06-04",
+      "from_version": "2.0.0",
+      "to_version": "2.0.0",
+      "type": "patch-in-place",
+      "summary": "Post-judge safety + correctness refinements; no factual/evidence claim changed (judge PASS / eval ACCEPT still hold). MAJOR tax-safety fix: fetch_rates.py no longer silently substitutes hardcoded _sample_rates() on a fetch failure and stamps it as the official shaar yatzig. It now raises RateFetchError and FAILS LOUD (stderr + non-zero exit, no tax-stamped output). Sample data is reachable only via an explicit --demo/--offline flag and is clearly labeled 'ILLUSTRATIVE SAMPLE DATA, NOT the official rate, do not use for tax'. Minors: publication time corrected to soon-after-15:15 / soon-after-12:15 (matches BOI explanatory notes; evidence row already stated this) in SKILL.md, SKILL_HE.md, references; fixed the stale 14-day comment in fetch_historical_rate (code is 21 days); unit basis now read from the SDMX UNIT_MULT column (unit = 10**UNIT_MULT) instead of a hardcoded JPY/LBP map (verified live: USD UNIT_MULT=0 -> 1, JPY=2 -> 100, LBP=1 -> 10); a --date fetch failure now reports a fetch error and the 'unsupported currency' message only fires for an actually-unsupported currency (checked up front against the 14-currency set).",
+      "changes": [
+        "scripts/fetch_rates.py: RateFetchError fail-loud on current + historical fetch failure; --demo/--offline flag gates labeled sample output; UNIT_MULT-derived unit; 21-day comment fix; main() distinguishes unsupported-currency (exit 2) from no-data-for-date and fetch-failure.",
+        "SKILL.md + SKILL_HE.md: publication time 15:15/12:15; one-line note that the helper fails loud and never substitutes sample rates.",
+        "references/boi-api-guide.md: publication time 15:15/12:15."
+      ],
+      "deferrals": []
+    },
+    {
+      "date": "2026-07-18",
+      "from_version": "2.0.0",
+      "to_version": "2.1.0",
+      "type": "minor",
+      "summary": "Zero drift verified live (BOI JSON endpoint + 14-currency set + SDMX host/path + publication schedule + tax-date rules + customs +0.5% all confirmed 2026-07-18). One MAJOR correctness fix: the import-VAT caveat previously routed ALL import VAT to the customs rate (representative + 0.5%); now distinguishes imported GOODS (customs rate on a rashimon, +0.5%) from imported SERVICES (reverse-charge VAT at the PLAIN representative rate, no 0.5%). Added the concrete weekly customs window (rate published the preceding Friday applies Tuesday through the following Monday). Judge confirmed the services rule is factually correct (reverse-charge self-invoice, VAT Regs 6C/6D 1976), not fabricated.",
+      "changes": [
+        "SKILL.md + SKILL_HE.md: import-VAT caveat split into goods vs services; gotcha line clarified; version 2.0.0 -> 2.1.0.",
+        "references/boi-api-guide.md + currency-codes.md + domain-checklist.md: goods/services distinction + weekly customs window added.",
+        "scripts/fetch_rates.py: format_result() note was an unconditional 'use the weekly customs rate' (CRITICAL, re-Expert caught); rewritten goods/services-aware to match the prose (goods = +0.5% customs; services = plain rate)."
+      ],
+      "deferrals": [
+        "MINOR: add a one-line cross-ref to the goods/services nuance in boi-api-guide.md 'Understanding Rates' so a reader stopping early doesn't miss it.",
+        "MINOR: spell out capital-gains FX date rules (cost at purchase-date rate, proceeds at sale-date rate) beyond the generic accrual-date line.",
+        "MINOR: note BOI may skip publication on some chol-hamoed / early-close days beyond the blanket 'holidays' wording (walk-back already handles it)."
+      ]
+    },
+    {
+      "date": "2026-08-27",
+      "from_version": "2.1.0",
+      "to_version": "2.2.0",
+      "type": "minor",
+      "summary": "Live-API re-verification plus three correctness fixes. Every documented endpoint was called for real with body assertions and a negative control: the JSON endpoint returns exactly the 14 documented currencies, an undefined sibling path 404s, the SDMX EXR series returns real CSV with weekends absent, UNIT_MULT is 0/2/1 for USD/JPY/LBP as documented, ?date= is genuinely ignored across three dates, and currency.xml still 301s to the JSON API so the no-XML instruction remains correct. CRITICAL fix: the reported rate date came from the system clock, so a call made before the daily publication served the PREVIOUS business day's rate stamped with today's date. Since the shaar yatzig is date-attributed for tax, that misstated which day's rate was used. The date now comes from the response's lastUpdate (or the SDMX TIME_PERIOD) and the script refuses to emit a rate whose publication date it cannot establish.",
+      "changes": [
+        "scripts/fetch_rates.py: rate date from lastUpdate, never date.today(); refuses to emit an undated tax-stamped rate; per-unit rate precision widened so LBP no longer prints 0.0000; new significant-figure WARNING when the published rate carries fewer than 3 significant figures; cross-currency output relabelled as DERIVED, not the shaar yatzig; build_dated_rates now hard-fails when the two legs resolve to different publication days instead of stamping a nondeterministic date (set iteration with last-writer-wins); publication-lag note added to the output footer; illustrative --demo rates refreshed to the 2026-08-26 publication.",
+        "SKILL.md + SKILL_HE.md: lastUpdate rule stated in Step 2 AND Step 4 (the Hebrew Step 4 had been missed); cross-currency provenance warning; LBP coarse-precision warning; capital-gains two-date rule, foreign-currency loan per-event rule, and the books-vs-no-books caveat on year-end revaluation added to the tax-date section; explicit scope exclusion (not a trading feed, not a bank or card rate, not crypto) added in both languages; stale frontmatter version removed from SKILL.md.",
+        "Customs guidance REFRAMED: the skill no longer instructs the agent to derive the customs rate as representative + 0.5%, and no longer asserts the weekly effectivity window. The Tax Authority exchange-rate service returns HTTP 403 to automated fetches and neither figure could be verified, so the skill now routes the reader to the published customs rate and flags the commonly-cited 0.5% as unconfirmed.",
+        "references/currency-codes.md + boi-api-guide.md: illustrative rates refreshed (EUR/GBP/CHF were left stale by an earlier partial refresh); the worked JSON example had a live rate paired with a June lastUpdate and a sign-flipped currentChange, now a coherent 2026-08-26 object.",
+        "evidence.json: six entries were recycling an unrelated SDMX CSV header as their raw_snippet, so the source check could never falsify them; each repointed to a source that actually substantiates it. Weekend non-publication is now evidenced from the SDMX series itself (deterministic raw CSV) rather than the JS-rendered BOI notes page."
+      ],
+      "deferrals": [
+        "CRITICAL-adjacent, next cycle: the 15:15 / 12:15 publication times are stated in the skill but are NOT machine-verifiable, because the BOI explanatory-notes page is JS-rendered and returns a browser challenge. They are now flagged as indicative with lastUpdate named as the authority. Find a citable source or drop the clock times.",
+        "MAJOR: the customs reframe tells the reader to read the published customs rate but gives no reachable URL. gov.il/he/service/exchange-rate is 403 and the shaarolami-query.customs.mof.gov.il host suggested in review 404s. Find a working lookup before next cycle.",
+        "MAJOR: no rule yet for a foreign bank account held by an individual not required to keep books, beyond the caveat added this cycle.",
+        "MINOR: a future --date returns a confusing SDMX 404 and suggests --demo, which invites sample output for a tax question; detect a future date up front.",
+        "MINOR: deep-history walk-back crosses the pre-1986 Old Shekel era with no annotation.",
+        "MINOR: name the charging-event date for reverse-charge VAT on imported services instead of 'the relevant date'.",
+        "MINOR: state that the customs rate answers only the currency-translation part of the import-VAT base, which also includes duty, purchase tax and landed costs."
+      ]
+    },
+    {
+      "date": "2026-10-18",
+      "from_version": "2.2.0",
+      "to_version": "2.3.0",
+      "type": "minor",
+      "summary": "Live re-probe of the BOI JSON and SDMX endpoints with negative controls (sibling path 404, RER_XXX_ILS 404, ?date= ignored, currency.xml 301): no API drift. Resolved all three carried deferrals: (1) the 15:15/12:15 publication times are now cited verbatim from the BOI explanatory notes, which render in headless Chrome; the same page added Christmas Day, New Year's Day and Easter as non-publication days, which the skill had missed; (2) the customs rule is now primary-sourced from the gov.il PDF of the Customs Rules 5749-1989 (rate + 0.5%, preceding-Friday window, 3% switch, MoF fallback) and the Tax Authority query system https://www.gov.il/apps/taxes/currencyGates/ is linked (headed Chrome passes Cloudflare); (3) future dates rejected up front. Coverage audit drove a rewrite of the tax-date section: the Conversion Rules 5764-2003 cover only foreign-source income (Rules 1-7 now cited per rule), VAT on services is charged on receipt (s.24, s.29(1a) exception), intangible imports use the bank purchase rate (ss.11(b), 26(b)), reverse charge per reg 6D with its invoice exception, s.88 caution for individuals' foreign-currency securities. Removed unsourced claims (Dec-31 balance-sheet rule, loan per-event rule, 'symbol before number', 'official rate for legal obligations', 'plain representative rate for reverse-charge services'). Fixed: Old Shekel ISO code IS -> ILR; Example 2 jumped toward Jan 2. Script: per-leg live dating, Israel-date today/future logic, SDMX lag falls back to JSON, SDMX 404 = no data, precision warning by published decimals, >=4 sig-fig display, lira and reform notes, certifi TLS retry (edge.boi.gov.il needs Sectigo R46, missing from macOS /etc/ssl/cert.pem). evidence.json rebuilt so --check-sources actually verifies text sources (previously all 19 entries were verified_via and nothing was checked).",
+      "lessons": [
+        "Expert MINOR deferred: VAT Regs reg 6C, the bank collects VAT on intangible imports when it sells/transfers the currency; a user may not realise VAT was already collected.",
+        "Expert MINOR deferred: s.88 lets a person who bought an asset in foreign currency while a foreign resident elect the currency rate as the index (olim, returning residents).",
+        "Expert MINOR deferred: Rule 7 also governs depreciation; Rule 8 keeps carried-forward losses in shekels.",
+        "Expert MINOR deferred: payroll paid in foreign currency (withholding conversion) not covered.",
+        "Expert MAJOR deferred to out-of-scope: what a foreign-currency tax invoice must show (rate, shekel equivalent); source the Bookkeeping Instructions clause before adding.",
+        "Arithmetic MINOR: a weekday holiday 'today' request errors (hedged) instead of walking back; LBP per-1 display pads zeros; pre-1980 totals round to 0.00 at two decimals.",
+        "Evidence note: SDMX labelled CSV is language-dependent (the verifier sends Accept-Language he), and the JSON endpoint is compact with no whitespace, so JSON-sourced claims stay verified_via api with a pretty-printed snapshot.",
+        "Value-add cases written this cycle under .claude/skills/value-add-gate/cases/shekel-currency-converter/ (uncommitted in the monorepo; batch lead to commit).",
+        "Legal gate: Tier B (S2 tax-date conclusions); TIER_A_TAX notice added after the H1 and 'Not tax advice and not a filed return.' prefix added to the descriptions.",
+        "UNVERIFIED, carry: whether issuing a tax invoice (heshbonit mas) before payment brings the VAT reporting period forward for a service. Plain-Claude arms consistently assert 'earlier of invoice or payment'; find a primary source (VAT Regulations or ITA guidance) next cycle and either state the rule or keep the hedge."
+      ],
+      "holdout_before": 1.0,
+      "holdout_after": 1.0,
+      "buckets": {
+        "improved": [],
+        "regressed": [],
+        "persistent_fail": [],
+        "stable_success": [
+          "שער הדולר היציג ב-31 בדצמבר 2025 לצורך הדוח השנתי",
+          "Convert 10,000 ILS to Swiss francs at the official BOI rate",
+          "What's the USDT to ILS rate on Binance right now?",
+          "I got paid 3,000 USD by a US client, how many shekels do I report?"
+        ]
+      },
+      "value_add": "PASS with=1.00 without=0.17 delta=+0.83 (4 cases; first two runs BLOCKed because the description did not route import-VAT and VAT-date questions, so the skill was never loaded; the description now names those triggers)"
+    }
+  ]
+}
