@@ -1,0 +1,43 @@
+name: invest-propose (scan, scenarios, proposal)
+
+# Every trading evening: scan, run scenarios, pick the top 10, and if the
+# account needs changes open ONE proposal issue for the owner to approve.
+# Nothing is traded here.
+on:
+  schedule:
+    - cron: "23 21 * * 1-5"   # weekdays, after the US close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: invest-trading
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build proposal
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_LIVE_API_KEY: ${{ secrets.ALPACA_LIVE_API_KEY }}
+          ALPACA_LIVE_SECRET_KEY: ${{ secrets.ALPACA_LIVE_SECRET_KEY }}
+        run: python3 invest/propose.py
+      - name: Save state
+        run: |
+          git config user.name "invest-bot"
+          git config user.email "invest-bot@users.noreply.github.com"
+          git add invest/data
+          git diff --cached --quiet && exit 0
+          git commit -m "invest: proposal run $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

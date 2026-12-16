@@ -76,6 +76,20 @@ def build():
     bt = _load("backtest.json")
     parts = []
 
+    # ------------------------------------------------- managed account ---
+    st = _load("auto_status.json")
+    if st:
+        rows = "".join("<tr><td><b>%s</b></td><td>%.4g</td><td>$%.2f</td><td>$%.2f</td><td class='%s'>%s</td></tr>" % (
+            s, p["qty"], p["avg_entry"], p["price"], cls(p["price"] / p["avg_entry"] - 1), pct(p["price"] / p["avg_entry"] - 1))
+            for s, p in sorted(st["positions"].items()))
+        prop = st.get("proposal")
+        ptxt = ("הצעה %s מחכה לאישור שלך (%d פקודות)" % (prop["id"], prop["orders"])) if prop else "אין הצעה פתוחה"
+        parts.append("""<section><h2>%s החשבון המנוהל: %s</h2>
+<p>שווי <b>$%s</b> · מזומן $%s · עודכן %s · %s</p>
+<div class="scroll"><table><tr><th>מניה</th><th>כמות</th><th>מחיר קנייה</th><th>מחיר</th><th>רווח/הפסד</th></tr>%s</table></div></section>""" % (
+            "🔴" if st["live"] else "🟢", html.escape(st["broker"]), format(int(st["equity"]), ","),
+            format(int(st["cash"]), ","), st["date"], ptxt, rows))
+
     # ---------------------------------------------------------- headline ---
     if pf and pf.get("history"):
         hist = pf["history"]
