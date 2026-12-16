@@ -99,10 +99,23 @@
   }
  ],
  "sha": "6ce760a77b78c6ea",
- "status": "pending",
+ "status": "executed",
  "max_price_drift": 0.03,
  "paths": 2000,
  "rebalance": true,
  "date": "2026-12-14",
- "issue": 2
+ "issue": 2,
+ "results": [
+  "🟢 קנייה BIIB: $2,937 · filled",
+  "🟢 קנייה REGN: $2,937 · filled",
+  "🟢 קנייה PANW: $2,937 · filled",
+  "🟢 קנייה AMGN: $2,937 · filled",
+  "🟢 קנייה TGT: $2,937 · filled",
+  "🟢 קנייה V: $2,937 · filled",
+  "🟢 קנייה CHKP: $2,937 · filled",
+  "🟢 קנייה MA: $2,937 · filled",
+  "🟢 קנייה ABNB: $2,937 · filled",
+  "🟢 קנייה LLY: $2,937 · filled"
+ ],
+ "decided_at": "2026-12-16T13:13:44.645779+00:00"
 }

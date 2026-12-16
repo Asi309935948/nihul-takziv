@@ -1,0 +1,127 @@
+{
+ "cash": 600.0293999999958,
+ "positions": {
+  "BIIB": {
+   "qty": 9.779768008693527,
+   "avg_entry": 300.32000732421875
+  },
+  "REGN": {
+   "qty": 2.8391930971217003,
+   "avg_entry": 1034.469970703125
+  },
+  "PANW": {
+   "qty": 6.828307643407003,
+   "avg_entry": 430.1300048828125
+  },
+  "AMGN": {
+   "qty": 6.185498142613621,
+   "avg_entry": 474.8299865722657
+  },
+  "TGT": {
+   "qty": 18.033155817845635,
+   "avg_entry": 162.8699951171875
+  },
+  "V": {
+   "qty": 6.851244450006599,
+   "avg_entry": 428.69000244140625
+  },
+  "CHKP": {
+   "qty": 17.370830188035605,
+   "avg_entry": 169.0800018310547
+  },
+  "MA": {
+   "qty": 4.472793559431872,
+   "avg_entry": 656.6500244140625
+  },
+  "ABNB": {
+   "qty": 15.809344489711036,
+   "avg_entry": 185.77999877929688
+  },
+  "LLY": {
+   "qty": 2.1542964408223333,
+   "avg_entry": 1363.3499755859375
+  }
+ },
+ "orders": [
+  {
+   "id": "paper-1",
+   "status": "filled",
+   "symbol": "BIIB",
+   "side": "buy",
+   "qty": 9.779768008693527,
+   "price": 300.32000732421875
+  },
+  {
+   "id": "paper-2",
+   "status": "filled",
+   "symbol": "REGN",
+   "side": "buy",
+   "qty": 2.8391930971217003,
+   "price": 1034.469970703125
+  },
+  {
+   "id": "paper-3",
+   "status": "filled",
+   "symbol": "PANW",
+   "side": "buy",
+   "qty": 6.828307643407003,
+   "price": 430.1300048828125
+  },
+  {
+   "id": "paper-4",
+   "status": "filled",
+   "symbol": "AMGN",
+   "side": "buy",
+   "qty": 6.185498142613621,
+   "price": 474.8299865722656
+  },
+  {
+   "id": "paper-5",
+   "status": "filled",
+   "symbol": "TGT",
+   "side": "buy",
+   "qty": 18.033155817845635,
+   "price": 162.8699951171875
+  },
+  {
+   "id": "paper-6",
+   "status": "filled",
+   "symbol": "V",
+   "side": "buy",
+   "qty": 6.851244450006599,
+   "price": 428.69000244140625
+  },
+  {
+   "id": "paper-7",
+   "status": "filled",
+   "symbol": "CHKP",
+   "side": "buy",
+   "qty": 17.370830188035605,
+   "price": 169.0800018310547
+  },
+  {
+   "id": "paper-8",
+   "status": "filled",
+   "symbol": "MA",
+   "side": "buy",
+   "qty": 4.472793559431872,
+   "price": 656.6500244140625
+  },
+  {
+   "id": "paper-9",
+   "status": "filled",
+   "symbol": "ABNB",
+   "side": "buy",
+   "qty": 15.809344489711036,
+   "price": 185.77999877929688
+  },
+  {
+   "id": "paper-10",
+   "status": "filled",
+   "symbol": "LLY",
+   "side": "buy",
+   "qty": 2.1542964408223333,
+   "price": 1363.3499755859375
+  }
+ ]
+}
