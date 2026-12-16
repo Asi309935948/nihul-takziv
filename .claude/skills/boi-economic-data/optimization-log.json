@@ -1,0 +1,56 @@
+{
+  "cycles": [
+    {
+      "version": "1.2.0",
+      "date": "2026-06-07",
+      "lessons": [
+        "Core bug found and fixed: the documented BOI API path (sdmx/v2/data/dataflow/BOI/EXR/1.0 and IR_INTEREST/1.0) returns 404. The working data path is ws/public/sdmxapi/rest/data/{DATAFLOW}/{series}: exchange rates are EXR/RER_<CUR>_ILS, interest is the BIR dataflow, CPI is PRI. Verified live (USD/ILS ~2.81-2.91 early June 2026). Fixed SKILL.md, SKILL_HE.md, references/boi-api.md, and the script.",
+        "Script also had two latent bugs: it parsed the wrong XML shape (generic ObsValue elements instead of the real flat <Obs TIME_PERIOD OBS_VALUE> attributes) so it always fell back to fake example data, and it used the default urllib User-Agent which the BOI edge server rejects. Both fixed; parsing validated against real API XML.",
+        "Aligned the representative-rate publication time to ~15:30 (was inconsistent: 16:00 in SKILL.md vs 15:30 in the reference). Refreshed the stale example fallback FX levels (USD 3.60 -> ~2.90).",
+        "Could not run the script end-to-end in the sandbox (intercepting proxy causes SSL CERTIFICATE_VERIFY_FAILED); verified the URL via curl and the parser against the downloaded XML. The script correctly does NOT disable TLS verification.",
+        "Next cycle: identify the single headline BOI policy-rate series within BIR (it has ~30 sub-series) so --interest can return the rate programmatically instead of pointing to the website."
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-07-18",
+      "lessons": [
+        "CRITICAL STALE fixed: the representative-rate publication schedule was Sunday-Thursday; the Israeli financial week moved to Monday-Friday on 5 Jan 2026. Verified DIRECTLY via the live SDMX API (Fridays 2026-07-03/07-10 have USD/ILS observations; Sundays 07-05/07-12 do not). Fixed to Mon-Fri (Mon-Thu ~15:30, Fri ~12:30; weekend Sat-Sun; fall back to Friday, not Thursday) across SKILL.md, SKILL_HE.md, references/boi-api.md, references/domain-checklist.md, and the script's example-fallback weekday-skip (4,5=Fri,Sat -> 5,6=Sat,Sun).",
+        "Added the Friday 12:30 publication time (was omitted; only 15:30 was stated). Added a BOI representative-rate methodology/schedule reference link (reprate page).",
+        "Expert cleanups: --interest-history overstated a numeric rate-history feature the script does not deliver (fetch_interest_rate returns only source pointers); downgraded the argparse help + SKILL prose to 'points to the official rate-decision source'. Fixed a residual line-165 'Fri/Sat' comment. Trimmed the module docstring's CPI overstatement (no CPI flag exists).",
+        "Verified unchanged: SDMX API base path + EXR/BIR/PRI dataflows all resolve (old sdmx/v2/data/dataflow path 404s); the interest rate is correctly NOT hardcoded anywhere (the 6-Jul-2026 cut to 3.50% is not needed); CPI ~15th of the following month.",
+        "Deferred: identify the headline BIR policy-rate series so --interest can return the rate programmatically; add a CPI (PRI) fetch path to the script; the reprate reference page is Radware-bot-protected to automated fetch (renders in a real browser) - the load-bearing Mon-Fri fact is API-verifiable regardless."
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-08-27",
+      "lessons": [
+        "The 1.2.0 and 1.3.0 cycles both recorded 'identify the headline policy-rate series within BIR (it has ~30 sub-series)' as deferred. The search never terminated because BIR is the WRONG dataflow: it is bank credit rates excluding housing. The policy rate is BR/MNT_RIB_BOI_D. Lesson: when a search for a series inside a named container keeps failing across cycles, re-verify the container before searching it again. The dataflow LIST (sdmx/v2/structure/dataflow/BOI.STATISTICS) answers this in one call and was never fetched.",
+        "Deferred CPI item resolved: the headline CPI is NOT in the BOI PRI dataflow. PRI/CP000000 reads 99.4 for July 2026 while the published index is 105.1 (CBS index id 120010, base 2024 average). Two plausible near-magnitude numbers, so a linkage calculation off the wrong one would not look broken. Never assume a same-domain dataflow is the authoritative series.",
+        "A parameter can be accepted, return HTTP 200, and be silently ignored. lastNPeriods on the BOI server returns the full series back to 1948. An Expert reviewer recommended it as the fix for calendar gaps; it was caught only by counting observations in the response. Count what came back, do not trust that a documented-looking parameter did anything.",
+        "Self-inflicted: this cycle initially asserted that a bare dataflow query returns zero observations. That came from counting <Obs .../> with a self-closing regex, which matches nothing because the server emits <Obs ...></Obs>. The real behaviour is a full-history download (EXR ~20 MB). A parsing bug in the verification tooling produced a confident wrong finding that reached four files before the Independent Judge caught it.",
+        "CARRY: the prime spread over the policy rate could not be sourced this cycle (web-search budget exhausted, boi.org.il Radware-blocked, guessed bank URLs 404). The skill now warns that the policy rate is not the borrower's rate and routes to the bank's published prime, without stating a spread. Next cycle: source the spread from Banking Supervision or a bank's published prime page and state it.",
+        "CARRY: no historical-CPI-by-month lookup. --cpi-last N reaches an older month but the caller has to count back. The CBS index API's period parameters were not documented in this cycle; find and document them.",
+        "boi.org.il is Radware bot-protected and returns HTTP 200 with a 118 KB challenge page. Every boi.org.il reference link extracts to 106 characters of text. They are valid human references but can never be verified by automated fetch; the evidence entry for the 15:30/12:30 publication TIMES is marked unreachable rather than verified. The publication DAYS are API-verifiable and were re-verified.",
+        "api.cbs.gov.il intermittently resets connections (curl exit 56, no HTTP status) after repeated automated requests, then recovers. Two independent reviewers reported it as unreachable while it was serving fine minutes earlier. Retry with backoff before concluding an endpoint is dead.",
+        "Deferred over the discretionary cap: name the ITA's own year-average and year-end exchange-rate tables for annual tax reporting; add a gloss for the ZCM inflation-expectation and MAG monetary-aggregate series if usage shows demand."
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-10-12",
+      "lessons": [
+        "The 1.3.0 'representative rate moved to Mon-Fri in January 2026' finding was false: the BOI series has Friday rates and no Sunday rates in 2015, 2023 and 2025. 1.3.0 verified it by looking only at July 2026, which cannot distinguish 'changed in 2026' from 'always so'. Lesson: a claim about WHEN something changed needs data from before the claimed change, not after it.",
+        "Correcting an overstatement can overcorrect: 'official rate for tax' became 'no legal standing, follow the contract', which was wrong for statutes that adopt the rate. The BOI's disclaimer is about its own publication, not about what other law does with it.",
+        "The CBS index API publishes each month on the base current at that time and pages at 100 months; the script silently divided across rebases (via a single Base header) and dropped months past 100. Both were invisible in a 6-month default run. Test long ranges that cross a rebase.",
+        "api.cbs.gov.il and www.cbs.gov.il reset curl/python connections from an IP for 30+ minutes after a burst (research subagents hammered it). A headless Playwright browser still got through. Space CBS calls and give subagents the Playwright route up front.",
+        "This macOS python.org Python has no CA bundle; the script previously retried a TLS verification failure and blamed CBS resets. It now reports it as a local trust-store problem and uses certifi when present.",
+        "edge.boi.gov.il once returned a non-XML HTTP 200 for a BR query (transient; three reruns succeeded). The script dies with a clear message rather than retrying a parse failure. Consider one parse retry next cycle if users report it.",
+        "CARRY resolved: prime spread (1.5% convention, Hapoalim + Mizrahi-Tefahot), historical CPI by month (--cpi-from/--cpi-to, CBS calculator), annual average (--from/--to --average). ITA year-average table: none found, logged out of scope.",
+        "Deferred: customs rate for imports (representative + 0.5% per the Tax Authority's currency query page) in Step 6 import pricing; --cpi-from before 09-1951 is not flagged as short at the old end; the 16th-of-X+1 known-index rule is the CBS calculator's convention and may shift when the 15th falls on Shabbat (contract governs).",
+        "Value-add cases for this skill were written outside the monorepo (batch rule) at ~/dev/.batch-2026-10-12/boi-economic-data/vag-cases/; copy into .claude/skills/value-add-gate/cases/boi-economic-data/."
+      ]
+    }
+  ]
+}

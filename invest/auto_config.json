@@ -1,0 +1,26 @@
+{
+  "trading_enabled": true,
+  "broker": "local-paper",
+  "live": false,
+  "paper_start_usd": 30000,
+
+  "top_n": 10,
+  "keep_rank": 20,
+  "rebalance_every_days": 7,
+  "trail_stop_pct": 0.15,
+  "cash_buffer_pct": 0.02,
+  "fee_rate": 0.001,
+  "min_dollar_volume": 50000000,
+
+  "candidates": 30,
+  "scenario_horizon_days": 21,
+  "scenario_paths": 2000,
+  "max_cvar_loss": 0.25,
+
+  "proposal_valid_hours": 30,
+  "max_price_drift": 0.03,
+  "max_order_usd": 50000,
+  "max_position_pct": 0.15,
+  "min_order_usd": 20,
+  "max_orders_per_proposal": 25
+}
