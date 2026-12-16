@@ -8,6 +8,12 @@ on:
 permissions:
   contents: write
 
+# One run at a time (shared with propose/execute), so two runs never
+# race to save the same files.
+concurrency:
+  group: invest-trading
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest
