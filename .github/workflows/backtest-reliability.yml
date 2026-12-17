@@ -1,0 +1,46 @@
+name: backtest-reliability (research only)
+
+# Research on a side branch only. Runs the honest backtest and saves the
+# results to this branch. Never trades and never touches the bot's data.
+on:
+  push:
+    branches: [claude/backtest-reliability]
+    paths:
+      - "invest/research/*.py"
+      - ".github/workflows/backtest-reliability.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-research
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install research-only packages
+        run: python3 -m pip install --quiet pandas lxml
+      - name: Build the candidate pool from index lists
+        run: python3 invest/research/build_pool.py
+      - name: Run the reliable backtest (all variants)
+        run: python3 invest/research/reliable_backtest.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backtest-reliability-results
+          path: invest/research/out/
+      - name: Save results to this branch
+        run: |
+          git config user.name "backtest-research"
+          git config user.email "backtest-research@users.noreply.github.com"
+          git add invest/research/out
+          git diff --cached --quiet && exit 0
+          git commit -m "research: reliable backtest results $(date -u +%F) [skip ci]"
+          git push origin HEAD:claude/backtest-reliability
