@@ -4,8 +4,8 @@
 
 The pool is NOT today's hand-picked list. It is the union of:
   * today's S&P 500 members,
-  * every stock REMOVED from the S&P 500 since 2014 (from Wikipedia's change
-    log), so names that shrank, fell out or collapsed are in the pool too,
+  * every stock that was in the S&P 500 at any time since 2014 (point-in-time
+    membership file), so names that shrank, fell out or collapsed are in too,
   * today's S&P MidCap 400 members (smaller companies, some of which later
     grew),
   * today's Nasdaq-100 members.
@@ -16,7 +16,9 @@ data known on that date. Writes invest/research/out/pool.txt.
 Needs pandas + lxml (installed only inside the research workflow).
 """
 import io
+import json
 import os
+import re
 import urllib.request
 
 import pandas as pd
@@ -65,25 +67,43 @@ def members(page, min_rows):
     raise RuntimeError("no member table on " + page)
 
 
-def sp500_removed():
-    for df in tables("List_of_S%26P_500_companies"):
-        df = flat(df)
-        cols = {c.lower(): c for c in df.columns}
-        date_c = next((cols[c] for c in cols if "date" in c or "effective" in c), None)
-        rem_c = next((cols[c] for c in cols if "removed" in c
-                      and ("ticker" in c or "symbol" in c)), None)
-        print("  table columns:", list(df.columns)[:8])
-        if date_c and rem_c:
-            d = pd.to_datetime(df[date_c], errors="coerce")
-            keep = df[d >= SINCE]
-            return [s for s in (yahoo(x) for x in keep[rem_c]) if s]
-    raise RuntimeError("no S&P 500 changes table")
+def sp500_ever_since_2014():
+    """Every ticker that was in the S&P 500 at any date since 2014.
+
+    Source: the public point-in-time membership file kept in the GitHub repo
+    fja05680/sp500 (one row per change date with the full member list).
+    """
+    try:
+        api = "https://api.github.com/repos/fja05680/sp500/contents/"
+        req = urllib.request.Request(api, headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            items = json.load(r)
+        files = [i["name"] for i in items
+                 if i["name"].endswith(".csv") and "Historical Components" in i["name"]]
+        name = max(files, key=lambda n: pd.to_datetime(
+            re.search(r"(\d\d-\d\d-\d{4})", n).group(1), format="%m-%d-%Y"))
+        url = next(i["download_url"] for i in items if i["name"] == name)
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            df = pd.read_csv(io.StringIO(r.read().decode("utf-8")))
+        df["date"] = pd.to_datetime(df["date"], errors="coerce")
+        out = set()
+        for t in df[df["date"] >= SINCE]["tickers"]:
+            for s in str(t).split(","):
+                s = yahoo(s.split("-")[0] if s.count("-") == 1 and len(s.split("-")[1]) == 6 else s)
+                if s:
+                    out.add(s)
+        print("  S&P 500 history file:", name, "last date", df["date"].max().date())
+        return sorted(out)
+    except Exception as e:  # noqa: BLE001
+        print("  ! S&P 500 history file failed:", e)
+    raise RuntimeError("no S&P 500 membership history")
 
 
 def main():
     parts = {
         "sp500_now": members("List_of_S%26P_500_companies", 400),
-        "sp500_removed_since_2014": sp500_removed(),
+        "sp500_members_since_2014": sp500_ever_since_2014(),
         "sp400_now": members("List_of_S%26P_400_companies", 300),
         "nasdaq100_now": members("Nasdaq-100", 90),
     }
