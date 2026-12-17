@@ -69,8 +69,10 @@ def sp500_removed():
     for df in tables("List_of_S%26P_500_companies"):
         df = flat(df)
         cols = {c.lower(): c for c in df.columns}
-        date_c = next((cols[c] for c in cols if "date" in c), None)
-        rem_c = next((cols[c] for c in cols if "removed" in c and "ticker" in c), None)
+        date_c = next((cols[c] for c in cols if "date" in c or "effective" in c), None)
+        rem_c = next((cols[c] for c in cols if "removed" in c
+                      and ("ticker" in c or "symbol" in c)), None)
+        print("  table columns:", list(df.columns)[:8])
         if date_c and rem_c:
             d = pd.to_datetime(df[date_c], errors="coerce")
             keep = df[d >= SINCE]
