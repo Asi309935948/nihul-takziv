@@ -48,6 +48,10 @@ def ticker_col(df):
     for c in df.columns:
         if str(c).strip().lower() in ("symbol", "ticker", "ticker symbol"):
             return c
+    for c in df.columns:
+        low = str(c).strip().lower()
+        if "ticker" in low or "symbol" in low:
+            return c
     return None
 
 
@@ -89,7 +93,7 @@ def sp500_ever_since_2014():
                 if mt:
                     return pd.to_datetime(mt.group(1), format=fmt, errors="coerce") or pd.Timestamp(0)
             return pd.Timestamp(0)
-        name = max(files, key=when)
+        name = max(files, key=lambda n: (when(n), "updated" in n.lower()))
         url = next(i["download_url"] for i in items if i["name"] == name)
         req = urllib.request.Request(url, headers=UA)
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -113,8 +117,11 @@ def main():
         "sp500_now": members("List_of_S%26P_500_companies", 400),
         "sp500_members_since_2014": sp500_ever_since_2014(),
         "sp400_now": members("List_of_S%26P_400_companies", 300),
-        "nasdaq100_now": members("Nasdaq-100", 90),
     }
+    try:
+        parts["nasdaq100_now"] = members("Nasdaq-100", 90)
+    except Exception as e:  # noqa: BLE001  (mostly overlaps the S&P 500)
+        print("  ! Nasdaq-100 list skipped:", e)
     seen, pool = set(), []
     for name, syms in parts.items():
         print("%-26s %4d" % (name, len(syms)))
