@@ -48,14 +48,27 @@ def orders_hash(orders):
     return hashlib.sha256(json.dumps(orders, sort_keys=True).encode()).hexdigest()[:16]
 
 
-def build_orders(cfg, state, acct, pos, prices, final, today):
-    """Returns (orders, rebalance_today)."""
+def trading_days_since(cal, last, today):
+    """Trading days after `last` up to and including `today`, counted on the
+    market calendar `cal`, the same way bot.py counts its rebalance days."""
+    return sum(1 for d in cal if last < d <= today)
+
+
+def build_orders(cfg, state, acct, pos, prices, final, today, cal=None):
+    """Returns (orders, rebalance_today).
+
+    A rebalance is due every `rebalance_trading_days` trading days, like the
+    bot's portfolio (config.json rebalance_days), so the two paper portfolios
+    rebalance on the same days. Without a calendar, weekdays are counted."""
     fee = cfg["fee_rate"]
     orders = []
     last = state.get("last_rebalance")
+    if last and cal is None:
+        d0, d1 = datetime.date.fromisoformat(last), datetime.date.fromisoformat(today)
+        cal = [(d0 + datetime.timedelta(days=k)).isoformat() for k in range(1, (d1 - d0).days + 1)
+               if (d0 + datetime.timedelta(days=k)).weekday() < 5]
     rebalance = (not last or not pos or
-                 (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(last)).days
-                 >= cfg["rebalance_every_days"])
+                 trading_days_since(cal, last, today) >= cfg["rebalance_trading_days"])
     ranked = [p["symbol"] for p in final]
     keep = set(ranked[:cfg["keep_rank"]])
     cash = acct["cash"]
@@ -149,7 +162,7 @@ def main():
         state["peaks"][s] = max(state["peaks"].get(s, p["avg_entry"]), prices[s])
     state["peaks"] = {s: v for s, v in state["peaks"].items() if s in pos}
 
-    orders, rebalance = build_orders(cfg, state, acct, pos, prices, final, today)
+    orders, rebalance = build_orders(cfg, state, acct, pos, prices, final, today, cal)
     status = {"date": today, "broker": acct["name"], "live": acct["live"],
               "equity": acct["equity"], "cash": acct["cash"],
               "positions": {s: dict(p, peak=state["peaks"].get(s)) for s, p in pos.items()},
@@ -182,6 +195,10 @@ def main():
         print("proposal", prop["id"], "with", len(orders), "orders")
     else:
         print("nothing to change today")
+        if rebalance and cfg.get("trading_enabled", True):
+            # A rebalance day with nothing to change still counts, as in bot.py,
+            # so the next one comes 5 trading days later and not every day.
+            state["last_rebalance"] = today
     save_json(STATE_PATH, state)
     save_json(os.path.join(core.DATA, "auto_status.json"), status)
 

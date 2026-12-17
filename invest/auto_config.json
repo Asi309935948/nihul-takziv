@@ -6,7 +6,7 @@
 
   "top_n": 10,
   "keep_rank": 20,
-  "rebalance_every_days": 7,
+  "rebalance_trading_days": 5,
   "trail_stop_pct": 0.15,
   "cash_buffer_pct": 0.02,
   "fee_rate": 0.001,

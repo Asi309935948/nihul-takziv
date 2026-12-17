@@ -120,6 +120,25 @@ class Flow(unittest.TestCase):
         self.assertEqual(orders[0]["side"], "sell")
         self.assertTrue(any(o["side"] == "buy" for o in orders))
 
+    def test_rebalance_every_5_trading_days(self):
+        pos = {"AAA": {"qty": 10, "avg_entry": 100, "price": 100}}
+        final = [{"symbol": "AAA"}, {"symbol": "BBB"}]
+        acct = {"equity": 1000, "cash": 0}
+        state = {"peaks": {}, "last_rebalance": "2026-12-14"}
+        cal = ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18",
+               "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-28"]
+        _, reb = propose.build_orders(self.cfg, state, acct, pos, self.prices, final, "2026-12-18", cal)
+        self.assertFalse(reb)  # 4 trading days
+        _, reb = propose.build_orders(self.cfg, state, acct, pos, self.prices, final, "2026-12-21", cal)
+        self.assertTrue(reb)   # 5 trading days, same day as bot.py
+        state["last_rebalance"] = "2026-12-21"
+        _, reb = propose.build_orders(self.cfg, state, acct, pos, self.prices, final, "2026-12-24", cal)
+        self.assertFalse(reb)  # holiday on the 25th is not a trading day
+        _, reb = propose.build_orders(self.cfg, state, acct, pos, self.prices, final, "2026-12-28", cal)
+        self.assertFalse(reb)
+        _, reb = propose.build_orders(self.cfg, state, acct, pos, self.prices, final, "2026-12-21")
+        self.assertFalse(reb)  # no calendar: weekdays counted
+
     def test_decide(self):
         self.assertEqual(execute.decide("כן!"), "yes")
         self.assertEqual(execute.decide("Yes please"), "yes")
