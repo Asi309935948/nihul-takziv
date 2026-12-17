@@ -80,8 +80,16 @@ def sp500_ever_since_2014():
             items = json.load(r)
         files = [i["name"] for i in items
                  if i["name"].endswith(".csv") and "Historical Components" in i["name"]]
-        name = max(files, key=lambda n: pd.to_datetime(
-            re.search(r"(\d\d-\d\d-\d{4})", n).group(1), format="%m-%d-%Y"))
+        print("  history files:", files)
+
+        def when(n):
+            for pat, fmt in ((r"(\d\d-\d\d-\d{4})", "%m-%d-%Y"), (r"(\d{4}-\d\d-\d\d)", "%Y-%m-%d"),
+                             (r"(\d\d\.\d\d\.\d{4})", "%m.%d.%Y"), (r"(\d{8})", "%Y%m%d")):
+                mt = re.search(pat, n)
+                if mt:
+                    return pd.to_datetime(mt.group(1), format=fmt, errors="coerce") or pd.Timestamp(0)
+            return pd.Timestamp(0)
+        name = max(files, key=when)
         url = next(i["download_url"] for i in items if i["name"] == name)
         req = urllib.request.Request(url, headers=UA)
         with urllib.request.urlopen(req, timeout=60) as r:
