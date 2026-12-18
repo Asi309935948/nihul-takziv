@@ -144,6 +144,32 @@ def levered(curve_ils, fx, irx, lev, spread):
     return [v * f for v, f in zip(out, fx)]
 
 
+def diagnose(m, si, curve, pool):
+    """Biggest single days of a concentrated curve, the stock(s) whose own move
+    matches that day, and calendar-year returns, to spot bad price data."""
+    usd = [v / m.fx[si + k] for k, v in enumerate(curve)]
+    days = sorted(range(1, len(usd)), key=lambda k: -abs(usd[k] / usd[k - 1] - 1))[:15]
+    rows = []
+    for k in sorted(days):
+        i = si + k
+        r = usd[k] / usd[k - 1] - 1
+        movers = []
+        for s in pool:
+            a, b = m.close[s][i - 1], m.close[s][i]
+            o = m.open[s][i]
+            if a and b and (b / a - 1) * r > 0 and abs(b / a - 1) >= abs(r) * 0.8:
+                movers.append("%s %+.0f%% (open %+.0f%%)" % (s, 100 * (b / a - 1),
+                              100 * ((o or b) / a - 1)))
+        rows.append({"date": m.cal[i], "day": r, "big_movers": movers[:6]})
+    years, last, prev = {}, {}, curve[0]
+    for k, v in enumerate(curve):
+        last[m.cal[si + k][:4]] = v
+    for y in sorted(last):
+        years[y] = last[y] / prev - 1
+        prev = last[y]
+    return {"biggest_days": rows, "years": years}
+
+
 # ----------------------------------------------------------- strategies ---
 
 def etf_list():
@@ -269,6 +295,8 @@ def main():
         if lev:
             curve = levered(curve, m2.fx[si:], irx2[si:], lev, MARGIN_SPREAD)
         add(res, name, "momentum", curve, dates, rng)
+        if not lev and top in (1, 3) and not opts["brake"]:
+            res.setdefault("diagnostics", {})[name] = diagnose(m2, si, curve, pool_ok)
 
     with open(os.path.join(OUT, "results.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
@@ -314,6 +342,10 @@ def markdown(res):
         L.append("| %s | %s | %s | %s | %s | %s | %s |" % (
             n, pct(s["p_x25"]), pct(s["p_end_lt_75"]), pct(s["p_end_lt_50"]),
             pct(s["p_dd_worse_25"]), pct(s["p_x25_and_dd_ok"]), k(s["end_median"])))
+    for n, d in res.get("diagnostics", {}).items():
+        L += ["", "## Check: %s" % n, "", "Years: " + ", ".join("%s %s" % (y, pct(v)) for y, v in d["years"].items()), ""]
+        for r in d["biggest_days"]:
+            L.append("- %s %s: %s" % (r["date"], pct(r["day"]), "; ".join(r["big_movers"]) or "?"))
     L += ["", "## Whole period (before tax)", "", "| strategy | from | CAGR | max drop |", "|---|---|---|---|"]
     for n, r in res["strategies"].items():
         w = r["whole"]
