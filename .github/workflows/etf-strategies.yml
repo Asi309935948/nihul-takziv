@@ -1,0 +1,40 @@
+name: etf-strategies (research only)
+
+# Research on a side branch only. Backtests well-known ETF strategies against
+# QQQ and SPY and saves the results to this branch.
+# Never trades and never touches the bot's data or settings.
+on:
+  push:
+    branches: [claude/backtest-reliability]
+    paths:
+      - "invest/research/etf/*.py"
+      - ".github/workflows/etf-strategies.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: etf-strategies
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the ETF strategies backtest
+        run: python3 invest/research/etf/etf_strategies.py
+      - name: Save results to this branch
+        run: |
+          git config user.name "backtest-research"
+          git config user.email "backtest-research@users.noreply.github.com"
+          git add invest/research/etf/out
+          git diff --cached --quiet && exit 0
+          git commit -m "research: ETF strategies results $(date -u +%F) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin claude/backtest-reliability && git push origin HEAD:claude/backtest-reliability && exit 0; sleep 5; done
+          exit 1
