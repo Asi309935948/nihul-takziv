@@ -213,6 +213,40 @@ def make_gtaa5():
     return f
 
 
+def realized_vol(m, s, i, n=21):
+    rs = [m.close[s][k] / m.close[s][k - 1] - 1 for k in range(i - n + 1, i + 1)]
+    mu = sum(rs) / n
+    return (sum((r - mu) ** 2 for r in rs) / (n - 1) * 252) ** 0.5
+
+
+def make_voltarget(target=0.15, lev="QLD", freq="W", trend=False, cap=2.0):
+    """Volatility-managed Nasdaq (Moreira & Muir 2017 style): exposure to the
+    Nasdaq-100 = target / last month's volatility, up to `cap` (QQQ plus the 2x
+    fund), the rest in IEF. With trend=True, IEF only while QQQ is below its
+    200-day average."""
+    def f(m, i):
+        if freq == "M" and not month_end(m, i):
+            return None
+        if freq == "W" and (i % 5 or i < 0):
+            return None
+        if not m.has("QQQ", i, 200) or not m.has(lev, i):
+            return "skip"
+        if trend and m.close["QQQ"][i] <= sma(m, "QQQ", i, 200):
+            return safe(m, i)
+        e = min(target / max(realized_vol(m, "QQQ", i), 1e-6), cap)
+        if e <= 1:
+            w = {"QQQ": e}
+            rest = 1 - e
+        else:
+            w = {lev: e - 1, "QQQ": 2 - e}
+            rest = 0.0
+        if rest > 0.01:
+            for k, v in safe(m, i).items():
+                w[k] = rest * v
+        return w
+    return f
+
+
 def make_hold(s):
     def f(m, i):
         return {s: 1.0} if m.has(s, i) else "skip"
@@ -390,6 +424,8 @@ def strategies():
         "gem": make_gem("SPY"),
         "sectors": make_sectors(),
         "gtaa5": make_gtaa5(),
+        "voltarget15": make_voltarget(0.15),
+        "voltarget15_trend": make_voltarget(0.15, trend=True),
     }
     sens = {}
     for ma in (100, 150, 200, 250):
@@ -403,6 +439,10 @@ def strategies():
     sens["sectors top 2"] = make_sectors(2)
     sens["sectors top 4"] = make_sectors(4)
     sens["QQQx2 buy&hold"] = make_hold("QQQx2")
+    for t in (0.10, 0.15, 0.20, 0.25):
+        for fr in ("W", "M"):
+            sens["voltarget%d %s x2syn" % (100 * t, fr)] = make_voltarget(t, lev="QQQx2", freq=fr)
+            sens["voltarget%d %s x2syn trend" % (100 * t, fr)] = make_voltarget(t, lev="QQQx2", freq=fr, trend=True)
     return core, sens
 
 
