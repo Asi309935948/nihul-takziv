@@ -1,0 +1,51 @@
+name: paper-3m (3-month paper test, 6 portfolios)
+
+# Paper only: replays four strategies and two indexes from 18.12.2026 with the
+# research engines and saves invest/paper3m/data. Never trades and never
+# touches the bot, its portfolios or their files.
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"   # weekdays, after the US close
+    - cron: "15 3 * * 2-6"    # again before the 8:00 brief (fills a late day)
+  workflow_dispatch:
+    inputs:
+      dry_run_start:
+        description: "Test only: start date for a dry run (nothing is saved)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-3m
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dry run (test only, nothing saved)
+        if: ${{ github.event.inputs.dry_run_start != '' }}
+        env:
+          PAPER3M_START: ${{ github.event.inputs.dry_run_start }}
+          PAPER3M_DATA: /tmp/paper3m-dry
+        run: python3 invest/paper3m/tracker.py
+      - name: Update the six portfolios
+        if: ${{ github.event.inputs.dry_run_start == '' }}
+        run: python3 invest/paper3m/tracker.py
+      - name: Save results
+        if: ${{ github.event.inputs.dry_run_start == '' }}
+        run: |
+          git config user.name "paper-3m"
+          git config user.email "paper-3m@users.noreply.github.com"
+          git add invest/paper3m/data
+          git diff --cached --quiet && exit 0
+          git commit -m "paper-3m: daily update $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
