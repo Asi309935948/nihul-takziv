@@ -56,11 +56,19 @@ def fetch_daily(symbol, rng="1y", tries=3):
             ts = res.get("timestamp") or []
             q = res["indicators"]["quote"][0]
             adj = (res["indicators"].get("adjclose") or [{}])[0].get("adjclose")
-            closes = adj or q.get("close") or []
+            raw = q.get("close") or [None] * len(ts)
+            adj = adj or raw
             vols = q.get("volume") or [0] * len(ts)
             off = (res.get("meta") or {}).get("gmtoffset", 0) or 0
             out = {"dates": [], "close": [], "volume": []}
-            for t, c, v in zip(ts, closes, vols):
+            ratio = 1.0
+            for t, a, r, v in zip(ts, adj, raw, vols):
+                # Overnight Yahoo sometimes leaves the newest adjusted close
+                # empty; use the raw close (scaled like the day before)
+                # instead of skipping the whole day.
+                if a is not None and r:
+                    ratio = a / r
+                c = a if a is not None else (r * ratio if r is not None else None)
                 if c is None:
                     continue
                 d = time.strftime("%Y-%m-%d", time.gmtime(t + off))
