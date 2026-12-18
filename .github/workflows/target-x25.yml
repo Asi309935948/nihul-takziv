@@ -1,0 +1,42 @@
+name: target-x25 (research only)
+
+# Research on a side branch only. Odds of 100K -> 250K ILS (after tax) within
+# 12 months for many strategies, over every possible start date, plus a
+# Monte Carlo. Never trades and never touches the bot's data or settings.
+on:
+  push:
+    branches: [claude/backtest-reliability]
+    paths:
+      - "invest/research/target/*.py"
+      - ".github/workflows/target-x25.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: target-x25
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install research-only packages
+        run: python3 -m pip install --quiet numpy
+      - name: Run the 12-month target test
+        run: python3 invest/research/target/target_x25.py
+      - name: Save results to this branch
+        run: |
+          git config user.name "backtest-research"
+          git config user.email "backtest-research@users.noreply.github.com"
+          git add invest/research/target/out
+          git diff --cached --quiet && exit 0
+          git commit -m "research: 12-month target results $(date -u +%F) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin claude/backtest-reliability && git push origin HEAD:claude/backtest-reliability && exit 0; sleep 5; done
+          exit 1
