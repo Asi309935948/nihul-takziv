@@ -1,6 +1,6 @@
 # 100K to 250K ILS in 12 months (after 25% tax)
 
-Made 2026-12-18 07:07 UTC. ETF data to 2026-12-17 (missing: none). Momentum data to 2026-12-17, pool with data 994.
+Made 2026-12-18 07:17 UTC. ETF data to 2026-12-17 (missing: none). Momentum data to 2026-12-17, pool with data 994.
 
 Every trading day is a start. 250K net = 300K before tax.
 
@@ -102,6 +102,46 @@ Every trading day is a start. 250K net = 300K before tax.
 | Momentum top 5 x2 margin | 12.3% | 19.1% | 7.4% | 98.2% | 1.1% | 126K |
 | Momentum top 3 x2 margin | 20.3% | 19.9% | 9.2% | 99.5% | 0.4% | 138K |
 | Momentum top 5 x2 margin + brake | 11.1% | 16.6% | 5.2% | 95.1% | 1.9% | 127K |
+
+## Check: Momentum top 3
+
+Years: 2015 10.6%, 2016 59.4%, 2017 -7.8%, 2018 -6.8%, 2019 -1.7%, 2020 139.7%, 2021 -31.7%, 2022 -6.5%, 2023 161.9%, 2024 128.2%, 2025 44.5%, 2026 123.7%
+
+- 2016-11-11 15.4%: NVDA +30% (open +17%); CROX +13% (open +1%)
+- 2021-03-24 -14.7%: SKYD -23% (open -8%); GME -34% (open -13%)
+- 2023-07-19 14.8%: CVNA +40% (open +36%); NTRS +13% (open +7%); LUMN +17% (open +5%)
+- 2024-05-02 13.3%: APTV +12% (open +8%); CHRW +12% (open +12%); CVNA +34% (open +38%); HWM +15% (open +11%); MRNA +13% (open +3%); SKYD +13% (open +0%)
+- 2024-06-06 15.2%: GME +47% (open +0%); HALO +13% (open +5%); TTC +14% (open +10%)
+- 2024-06-07 -19.0%: GME -39% (open -19%); SMTC -18% (open -21%)
+- 2025-06-23 -12.1%: SMCI -10% (open -4%); HIMS -35% (open -25%)
+- 2025-10-13 13.4%: BE +27% (open +22%); SNDK +15% (open +11%); FOSL +19% (open +1%); KSS +11% (open +3%); STI +294% (open +111%); MP +21% (open +11%)
+- 2025-10-29 15.8%: BE +18% (open +14%); SNDK +16% (open +6%); STX +19% (open +8%); TER +20% (open +18%); WDC +13% (open +5%); FLS +31% (open +9%)
+- 2025-11-13 -12.2%: BE -18% (open -3%); COHR -11% (open -3%); LITE -11% (open -2%); SNDK -14% (open -5%); LB -10% (open -4%); POM -21% (open -7%)
+- 2025-11-20 -14.7%: BE -14% (open +4%); LITE -13% (open +4%); SNDK -20% (open +3%); BBWI -25% (open -25%)
+- 2026-01-06 19.3%: SNDK +28% (open +5%); WDC +17% (open +1%)
+- 2026-02-04 -12.8%: AMD -17% (open -11%); APH -12% (open -0%); APP -16% (open -13%); BE -13% (open -1%); BSX -18% (open -11%); FLEX -11% (open -5%)
+- 2026-06-05 -13.6%: FSLR -11% (open -3%); INTC -11% (open -5%); MRVL -17% (open -5%); MU -13% (open -5%); ON -11% (open -4%); QCOM -11% (open -2%)
+- 2026-06-23 -12.2%: COHR -10% (open -9%); MU -13% (open -11%); ON -11% (open -6%); SNDK -14% (open -12%); VRT -11% (open -6%); ENPH -10% (open -5%)
+
+## Check: Momentum top 1
+
+Years: 2015 50.4%, 2016 83.3%, 2017 28.1%, 2018 1.0%, 2019 6.3%, 2020 97.4%, 2021 187.8%, 2022 40.2%, 2023 236.4%, 2024 157.9%, 2025 108.2%, 2026 501.0%
+
+- 2016-11-11 29.8%: NVDA +30% (open +17%)
+- 2020-10-29 26.9%: PINS +27% (open +30%)
+- 2021-01-26 69.6%: GME +93% (open +15%); PBI +81% (open +1%)
+- 2021-01-27 134.8%: GME +135% (open +140%)
+- 2021-01-28 -44.3%: FOSL -38% (open -27%); GME -44% (open -24%)
+- 2021-01-29 95.9%: ?
+- 2021-02-02 -36.1%: GME -60% (open -37%)
+- 2021-02-03 24.3%: ?
+- 2021-06-10 -27.2%: GME -27% (open -7%)
+- 2023-07-19 40.2%: CVNA +40% (open +36%)
+- 2024-05-02 33.8%: CVNA +34% (open +38%)
+- 2024-11-07 46.3%: APP +46% (open +36%)
+- 2025-02-13 24.0%: APP +24% (open +31%); NKTR +22% (open +11%); BROS +29% (open +31%); CROX +24% (open +25%); HIMS +28% (open +3%)
+- 2025-10-13 26.5%: BE +27% (open +22%); STI +294% (open +111%); MP +21% (open +11%)
+- 2026-01-06 27.6%: SNDK +28% (open +5%)
 
 ## Whole period (before tax)
 
