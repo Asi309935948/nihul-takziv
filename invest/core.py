@@ -78,6 +78,20 @@ def fetch_daily(symbol, rng="1y", tries=3):
                 out["dates"].append(d)
                 out["close"].append(float(c))
                 out["volume"].append(float(v or 0))
+            # If the newest day's bar is missing or empty, Yahoo still gives
+            # that day's close in meta.regularMarketPrice; use it.
+            meta = res.get("meta") or {}
+            mp, mt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+            if mp and mt and out["dates"]:
+                md = time.strftime("%Y-%m-%d", time.gmtime(mt + off))
+                if md > out["dates"][-1]:
+                    mv = 0
+                    for t, v in zip(ts, vols):
+                        if time.strftime("%Y-%m-%d", time.gmtime(t + off)) == md:
+                            mv = v or 0
+                    out["dates"].append(md)
+                    out["close"].append(float(mp) * ratio)
+                    out["volume"].append(float(mv))
             return out if out["dates"] else None
         except urllib.error.HTTPError as e:
             if e.code == 404:
