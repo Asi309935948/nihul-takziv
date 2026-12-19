@@ -1,8 +1,125 @@
 {
  "start": "2026-12-18",
  "end": "2027-03-18",
- "data_date": "2026-12-17",
- "waiting": true,
- "updated_utc": "2026-12-19 01:33",
- "note": "the start day's close is not in the data yet"
+ "first_trades": "next open",
+ "data_date": "2026-12-18",
+ "trading_days": 0,
+ "updated_utc": "2026-12-19 09:15",
+ "finished": false,
+ "capital_ils_each": 100000.0,
+ "ranking": [
+  "momentum10",
+  "momentum3b",
+  "momentum3x2",
+  "nasdaq2x",
+  "spy",
+  "qqq"
+ ],
+ "portfolios": [
+  {
+   "key": "momentum10",
+   "name": "המומנטום שלך, 10 מניות",
+   "value_ils": 100000.0,
+   "day_change": 0.0,
+   "total_change": 0.0,
+   "max_drop": 0.0,
+   "from_peak_now": 0.0,
+   "net_if_sold_ils": 100000.0,
+   "holdings": [],
+   "cash_weight": 1.0,
+   "next_open": {
+    "sell": [],
+    "buy": [
+     "MRNA",
+     "PANW",
+     "OKTA",
+     "REGN",
+     "PLTR",
+     "APP",
+     "AMGN",
+     "FTNT",
+     "DIS",
+     "MCK"
+    ]
+   }
+  },
+  {
+   "key": "momentum3b",
+   "name": "מומנטום 3 מניות עם בלם שוק",
+   "value_ils": 100000.0,
+   "day_change": 0.0,
+   "total_change": 0.0,
+   "max_drop": 0.0,
+   "from_peak_now": 0.0,
+   "net_if_sold_ils": 100000.0,
+   "holdings": [],
+   "cash_weight": 1.0,
+   "next_open": {
+    "sell": [],
+    "buy": []
+   },
+   "market_brake": "off: S&P 500 below its 200-day average, all cash"
+  },
+  {
+   "key": "momentum3x2",
+   "name": "מומנטום 3 מניות במינוף פי 2",
+   "value_ils": 100000.0,
+   "day_change": 0.0,
+   "total_change": 0.0,
+   "max_drop": 0.0,
+   "from_peak_now": 0.0,
+   "net_if_sold_ils": 100000.0,
+   "holdings": [],
+   "cash_weight": 1.0,
+   "next_open": {
+    "sell": [],
+    "buy": [
+     "MRNA",
+     "PANW",
+     "OKTA"
+    ]
+   },
+   "note": "2x the top-3 portfolio; borrowing = T-bill + 1.5%"
+  },
+  {
+   "key": "nasdaq2x",
+   "name": "נאסד\"ק כפול עם בלם מגמה",
+   "value_ils": 100000.0,
+   "day_change": 0.0,
+   "total_change": 0.0,
+   "max_drop": 0.0,
+   "from_peak_now": 0.0,
+   "net_if_sold_ils": 100000.0,
+   "holdings": [],
+   "cash_weight": 1.0,
+   "trend": "QQQ 677.90 vs its 200-day average 686.35 (checked at month end)"
+  },
+  {
+   "key": "spy",
+   "name": "S&P 500 (השוואה)",
+   "value_ils": 100000.0,
+   "day_change": 0.0,
+   "total_change": 0.0,
+   "max_drop": 0.0,
+   "from_peak_now": 0.0,
+   "net_if_sold_ils": 100000.0,
+   "holdings": [],
+   "cash_weight": 1.0
+  },
+  {
+   "key": "qqq",
+   "name": "נאסד\"ק 100 (השוואה)",
+   "value_ils": 100000.0,
+   "day_change": 0.0,
+   "total_change": 0.0,
+   "max_drop": 0.0,
+   "from_peak_now": 0.0,
+   "net_if_sold_ils": 100000.0,
+   "holdings": [],
+   "cash_weight": 1.0
+  }
+ ],
+ "pool_with_data": 994,
+ "pool_missing": 156,
+ "method": "replay from the start day with the research engines; next-open trades, 0.1% fee, values in ILS before tax"
 }
