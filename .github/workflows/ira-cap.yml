@@ -1,0 +1,44 @@
+name: ira-cap (research only)
+
+# Research on a side branch only. Momentum with 11 names under the 10%
+# per-company cap of an IRA keren hishtalmut. Saves results to this branch.
+# Never trades and never touches the bot's data or settings.
+on:
+  push:
+    branches: [claude/backtest-reliability]
+    paths:
+      - "invest/research/ira11/*.py"
+      - ".github/workflows/ira-cap.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ira-cap
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the 11-name IRA test
+        run: python3 invest/research/ira11/ira_cap.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ira-cap-results
+          path: invest/research/ira11/out/
+      - name: Save results to this branch
+        run: |
+          git config user.name "backtest-research"
+          git config user.email "backtest-research@users.noreply.github.com"
+          git add invest/research/ira11/out
+          git diff --cached --quiet && exit 0
+          git commit -m "research: IRA 11-name results $(date -u +%F) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin claude/backtest-reliability && git push origin HEAD:claude/backtest-reliability && exit 0; sleep 5; done
+          exit 1
