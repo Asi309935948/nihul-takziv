@@ -45,10 +45,17 @@
   }
  ],
  "sha": "cb097b0022add625",
- "status": "pending",
+ "status": "executed",
  "max_price_drift": 0.03,
  "paths": 2000,
  "rebalance": true,
  "date": "2026-12-23",
- "issue": 6
+ "issue": 6,
+ "results": [
+  "🔴 מכירה LLY: 2.154 מניות · filled",
+  "🔴 מכירה TGT: 18.03 מניות · filled",
+  "🟢 קנייה CSCO: $2,864 · filled",
+  "🟢 קנייה CME: $2,864 · filled"
+ ],
+ "decided_at": "2026-12-24T03:17:00.227076+00:00"
 }
