@@ -4,77 +4,77 @@
  "first_trades": "2026-12-21",
  "data_date": "2026-12-23",
  "trading_days": 3,
- "updated_utc": "2026-12-24 02:55",
+ "updated_utc": "2026-12-24 10:21",
  "finished": false,
  "capital_ils_each": 100000.0,
  "ranking": [
+  "momentum3x2",
   "momentum10",
   "spy",
   "momentum3b",
   "nasdaq2x",
-  "momentum3x2",
   "qqq"
  ],
  "portfolios": [
   {
    "key": "momentum10",
    "name": "המומנטום שלך, 10 מניות",
-   "value_ils": 101224.0,
-   "day_change": 0.01338,
-   "total_change": 0.01224,
+   "value_ils": 101718.0,
+   "day_change": 0.01833,
+   "total_change": 0.01718,
    "max_drop": -0.00469,
    "from_peak_now": 0.0,
-   "net_if_sold_ils": 100918.0,
+   "net_if_sold_ils": 101288.0,
    "holdings": [
     {
      "symbol": "DIS",
-     "weight": 0.1032,
-     "from_peak": 0.0
-    },
-    {
-     "symbol": "FTNT",
-     "weight": 0.102,
+     "weight": 0.1027,
      "from_peak": 0.0
     },
     {
      "symbol": "MRNA",
-     "weight": 0.1013,
+     "weight": 0.102,
+     "from_peak": 0.0
+    },
+    {
+     "symbol": "FTNT",
+     "weight": 0.1015,
+     "from_peak": 0.0
+    },
+    {
+     "symbol": "OKTA",
+     "weight": 0.1,
      "from_peak": 0.0
     },
     {
      "symbol": "MCK",
-     "weight": 0.1005,
+     "weight": 0.1,
      "from_peak": 0.0
     },
     {
      "symbol": "REGN",
-     "weight": 0.1002,
+     "weight": 0.0998,
      "from_peak": 0.0
     },
     {
-     "symbol": "AMGN",
+     "symbol": "PLTR",
      "weight": 0.0992,
      "from_peak": 0.0
     },
     {
+     "symbol": "AMGN",
+     "weight": 0.0988,
+     "from_peak": 0.0
+    },
+    {
      "symbol": "APP",
-     "weight": 0.0989,
-     "from_peak": -0.0004
-    },
-    {
-     "symbol": "PLTR",
-     "weight": 0.0987,
-     "from_peak": -0.0062
-    },
-    {
-     "symbol": "OKTA",
      "weight": 0.0982,
-     "from_peak": -0.0074
+     "from_peak": -0.0027
     },
     {
      "symbol": "PANW",
-     "weight": 0.0976,
-     "from_peak": -0.0133
+     "weight": 0.0979,
+     "from_peak": -0.0058
     }
    ],
    "cash_weight": -0.0,
@@ -103,27 +103,27 @@
   {
    "key": "momentum3x2",
    "name": "מומנטום 3 מניות במינוף פי 2",
-   "value_ils": 100110.0,
-   "day_change": 0.00646,
-   "total_change": 0.0011,
+   "value_ils": 102875.0,
+   "day_change": 0.03425,
+   "total_change": 0.02875,
    "max_drop": -0.01773,
    "from_peak_now": 0.0,
-   "net_if_sold_ils": 100083.0,
+   "net_if_sold_ils": 102156.0,
    "holdings": [
     {
      "symbol": "MRNA",
-     "weight": 0.6826,
+     "weight": 0.6809,
      "from_peak": 0.0
     },
     {
      "symbol": "OKTA",
-     "weight": 0.6597,
-     "from_peak": -0.0074
+     "weight": 0.6655,
+     "from_peak": 0.0
     },
     {
      "symbol": "PANW",
-     "weight": 0.6577,
-     "from_peak": -0.0133
+     "weight": 0.6537,
+     "from_peak": -0.0058
     }
    ],
    "cash_weight": -1.0,
