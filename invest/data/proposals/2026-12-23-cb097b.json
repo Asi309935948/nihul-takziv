@@ -1,0 +1,54 @@
+{
+ "id": "2026-12-23-cb097b",
+ "created_at": "2026-12-24T01:32:52.315127+00:00",
+ "expires_at": "2026-12-25T07:32:52.315127+00:00",
+ "broker": "חשבון דמו מקומי",
+ "live": false,
+ "equity": 30729.22052340904,
+ "cash": 600.0293999999958,
+ "orders": [
+  {
+   "side": "sell",
+   "symbol": "LLY",
+   "qty": 2.1542964408223333,
+   "ref_price": 1329.23,
+   "est_usd": 2863.56,
+   "reason": "יצאה מרשימת ה-20 הטובות",
+   "client_id": "inv-20261223-0"
+  },
+  {
+   "side": "sell",
+   "symbol": "TGT",
+   "qty": 18.033155817845635,
+   "ref_price": 160.39,
+   "est_usd": 2892.34,
+   "reason": "יצאה מרשימת ה-20 הטובות",
+   "client_id": "inv-20261223-1"
+  },
+  {
+   "side": "buy",
+   "symbol": "CSCO",
+   "notional": 2864.93,
+   "ref_price": 131.09,
+   "est_usd": 2864.93,
+   "reason": "מקום 4 בדירוג הסופי",
+   "client_id": "inv-20261223-2"
+  },
+  {
+   "side": "buy",
+   "symbol": "CME",
+   "notional": 2864.93,
+   "ref_price": 319.65,
+   "est_usd": 2864.93,
+   "reason": "מקום 8 בדירוג הסופי",
+   "client_id": "inv-20261223-3"
+  }
+ ],
+ "sha": "cb097b0022add625",
+ "status": "pending",
+ "max_price_drift": 0.03,
+ "paths": 2000,
+ "rebalance": true,
+ "date": "2026-12-23",
+ "issue": 6
+}
