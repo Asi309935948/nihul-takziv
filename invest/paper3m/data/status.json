@@ -2,79 +2,79 @@
  "start": "2026-12-18",
  "end": "2027-03-18",
  "first_trades": "2026-12-21",
- "data_date": "2026-12-30",
- "trading_days": 7,
- "updated_utc": "2026-12-31 10:54",
+ "data_date": "2026-12-31",
+ "trading_days": 8,
+ "updated_utc": "2027-01-01 03:03",
  "finished": false,
  "capital_ils_each": 100000.0,
  "ranking": [
   "momentum3x2",
   "momentum10",
   "momentum3b",
-  "nasdaq2x",
   "spy",
+  "nasdaq2x",
   "qqq"
  ],
  "portfolios": [
   {
    "key": "momentum10",
    "name": "המומנטום שלך, 10 מניות",
-   "value_ils": 103704.0,
-   "day_change": 0.01139,
-   "total_change": 0.03704,
+   "value_ils": 103122.0,
+   "day_change": -0.00561,
+   "total_change": 0.03122,
    "max_drop": -0.01506,
-   "from_peak_now": 0.0,
-   "net_if_sold_ils": 102778.0,
+   "from_peak_now": -0.00561,
+   "net_if_sold_ils": 102341.0,
    "holdings": [
     {
-     "symbol": "OKTA",
-     "weight": 0.1068,
-     "from_peak": 0.0
+     "symbol": "FTNT",
+     "weight": 0.1069,
+     "from_peak": -0.0054
     },
     {
-     "symbol": "FTNT",
-     "weight": 0.1062,
-     "from_peak": 0.0
+     "symbol": "OKTA",
+     "weight": 0.1059,
+     "from_peak": -0.02
     },
     {
      "symbol": "MRNA",
-     "weight": 0.1021,
-     "from_peak": 0.0
+     "weight": 0.1014,
+     "from_peak": -0.0187
     },
     {
      "symbol": "PANW",
-     "weight": 0.1002,
-     "from_peak": 0.0
+     "weight": 0.0997,
+     "from_peak": -0.0167
     },
     {
      "symbol": "DIS",
-     "weight": 0.0998,
-     "from_peak": -0.0103
+     "weight": 0.0996,
+     "from_peak": -0.0231
     },
     {
      "symbol": "MCK",
      "weight": 0.0989,
-     "from_peak": -0.0014
+     "from_peak": -0.0125
     },
     {
      "symbol": "PLTR",
      "weight": 0.0988,
-     "from_peak": 0.0
+     "from_peak": -0.0112
     },
     {
      "symbol": "REGN",
      "weight": 0.0965,
-     "from_peak": -0.0107
+     "from_peak": -0.0217
     },
     {
      "symbol": "AMGN",
-     "weight": 0.0957,
-     "from_peak": -0.0078
+     "weight": 0.0964,
+     "from_peak": -0.0131
     },
     {
      "symbol": "APP",
-     "weight": 0.0952,
-     "from_peak": -0.0208
+     "weight": 0.0959,
+     "from_peak": -0.0245
     }
    ],
    "cash_weight": -0.0,
@@ -86,12 +86,12 @@
   {
    "key": "momentum3b",
    "name": "מומנטום 3 מניות עם בלם שוק",
-   "value_ils": 101084.0,
-   "day_change": 0.00342,
-   "total_change": 0.01084,
+   "value_ils": 101710.0,
+   "day_change": 0.0062,
+   "total_change": 0.0171,
    "max_drop": -0.02365,
    "from_peak_now": 0.0,
-   "net_if_sold_ils": 100813.0,
+   "net_if_sold_ils": 101282.0,
    "holdings": [],
    "cash_weight": 1.0,
    "next_open": {
@@ -103,27 +103,27 @@
   {
    "key": "momentum3x2",
    "name": "מומנטום 3 מניות במינוף פי 2",
-   "value_ils": 114174.0,
-   "day_change": 0.0717,
-   "total_change": 0.14174,
+   "value_ils": 110599.0,
+   "day_change": -0.03131,
+   "total_change": 0.10599,
    "max_drop": -0.0541,
-   "from_peak_now": 0.0,
-   "net_if_sold_ils": 110630.0,
+   "from_peak_now": -0.03131,
+   "net_if_sold_ils": 107949.0,
    "holdings": [
     {
      "symbol": "OKTA",
-     "weight": 0.6896,
-     "from_peak": 0.0
+     "weight": 0.6886,
+     "from_peak": -0.02
     },
     {
      "symbol": "MRNA",
-     "weight": 0.6615,
-     "from_peak": 0.0
+     "weight": 0.6614,
+     "from_peak": -0.0187
     },
     {
      "symbol": "PANW",
-     "weight": 0.6488,
-     "from_peak": 0.0
+     "weight": 0.65,
+     "from_peak": -0.0167
     }
    ],
    "cash_weight": -1.0,
@@ -136,12 +136,12 @@
   {
    "key": "nasdaq2x",
    "name": "נאסד\"ק כפול עם בלם מגמה",
-   "value_ils": 98987.0,
-   "day_change": -0.00307,
-   "total_change": -0.01013,
-   "max_drop": -0.01208,
-   "from_peak_now": -0.01174,
-   "net_if_sold_ils": 98987.0,
+   "value_ils": 98588.0,
+   "day_change": -0.00403,
+   "total_change": -0.01412,
+   "max_drop": -0.01572,
+   "from_peak_now": -0.01572,
+   "net_if_sold_ils": 98588.0,
    "holdings": [
     {
      "symbol": "IEF",
@@ -149,17 +149,17 @@
     }
    ],
    "cash_weight": -0.0,
-   "trend": "QQQ 669.63 vs its 200-day average 687.83 (checked at month end)"
+   "trend": "QQQ 662.52 vs its 200-day average 688.14 (checked at month end)"
   },
   {
    "key": "spy",
    "name": "S&P 500 (השוואה)",
-   "value_ils": 98884.0,
-   "day_change": -0.01241,
-   "total_change": -0.01116,
-   "max_drop": -0.01596,
-   "from_peak_now": -0.01596,
-   "net_if_sold_ils": 98884.0,
+   "value_ils": 98651.0,
+   "day_change": -0.00235,
+   "total_change": -0.01349,
+   "max_drop": -0.01828,
+   "from_peak_now": -0.01828,
+   "net_if_sold_ils": 98651.0,
    "holdings": [
     {
      "symbol": "SPY",
@@ -171,12 +171,12 @@
   {
    "key": "qqq",
    "name": "נאסד\"ק 100 (השוואה)",
-   "value_ils": 97619.0,
-   "day_change": -0.01092,
-   "total_change": -0.02381,
-   "max_drop": -0.02381,
-   "from_peak_now": -0.02381,
-   "net_if_sold_ils": 97619.0,
+   "value_ils": 97181.0,
+   "day_change": -0.00449,
+   "total_change": -0.02819,
+   "max_drop": -0.02819,
+   "from_peak_now": -0.02819,
+   "net_if_sold_ils": 97181.0,
    "holdings": [
     {
      "symbol": "QQQ",
